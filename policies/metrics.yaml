@@ -1,0 +1,30 @@
+# Canonical metric catalog. Adapters may only emit metrics listed here.
+# ttl_hours: how long a reading may influence decisions (null = until replaced).
+#            Pain never expires: it stays until someone reports that it has gone.
+# expected:  counts toward data coverage shown to the athlete.
+metrics:
+  vertical_jump_in:            {label: Vertical jump, unit: in, ttl_hours: 168, kind: measured, expected: true, min: 5, max: 60}
+  first_step_accel_change_pct: {label: First-step acceleration vs. baseline, unit: "%", ttl_hours: 168, kind: vendor_derived, expected: true, min: -100, max: 100}
+  loading_asymmetry_pct:       {label: Left/right loading asymmetry, unit: "%", ttl_hours: 72, kind: vendor_derived, expected: true, min: 0, max: 100}
+  ground_contact_time:         {label: Ground contact time, ttl_hours: 72, kind: vendor_derived, expected: true, choices: [baseline, increased]}
+  sleep_hours:                 {label: Sleep, unit: h, ttl_hours: 24, kind: self_reported, expected: true, min: 0, max: 24}
+  fatigue:                     {label: Fatigue, unit: /10, ttl_hours: 24, kind: self_reported, expected: true, min: 1, max: 10}
+  lower_body_load:             {label: Last lower-body training, ttl_hours: 36, kind: self_reported, expected: true, choices: [none, light, moderate, heavy]}
+  shooting_under_fatigue:      {label: Shooting accuracy when fatigued, ttl_hours: 168, kind: measured, expected: true, choices: [stable, declining]}
+  breakfast:                   {label: Breakfast, ttl_hours: 14, kind: self_reported, expected: true, choices: [eaten, skipped]}
+  hydration:                   {label: Hydration, ttl_hours: 14, kind: self_reported, expected: true, choices: [adequate, limited]}
+  recruiting_stress:           {label: Recruiting stress, ttl_hours: 48, kind: self_reported, expected: true, choices: [typical, elevated]}
+  sprint_10yd_s:               {label: 10-yard sprint, unit: s, ttl_hours: 2160, kind: measured, expected: false, min: 1, max: 5}
+  shuttle_5_10_5_s:            {label: 5-10-5 shuttle, unit: s, ttl_hours: 2160, kind: measured, expected: false, min: 3, max: 12}
+  camera_asymmetry_pct:        {label: Left/right asymmetry seen by camera, unit: "%", ttl_hours: 72, kind: vendor_derived, expected: false, min: 0, max: 100}
+  legs_feel:                   {label: How the legs feel, ttl_hours: 24, kind: self_reported, expected: false, choices: [normal, heavy, sore]}
+  pain_report:                 {label: Pain, ttl_hours: null, kind: self_reported, expected: false, choices: [none, reported]}
+  games:                       {label: Competition schedule, ttl_hours: null, kind: scheduled, expected: false}
+  planned_session:             {label: Existing training plan, ttl_hours: null, kind: scheduled, expected: false}
+
+# Computed from the metrics above when the profile snapshot is built.
+derived:
+  vertical_jump_change_pct: {label: Vertical jump vs. baseline, unit: "%"}
+  hours_to_next_game:       {label: Hours to next game, unit: h}
+  hours_since_last_game:    {label: Hours since last game, unit: h}
+  games_next_12h:           {label: Games in the next 12 hours}

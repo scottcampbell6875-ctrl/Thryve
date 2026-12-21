@@ -1,0 +1,32 @@
+# ILLUSTRATIVE ONLY. How the athlete's own goals decide what gets today's limited training budget.
+#
+# Goals choose between useful things. They never loosen a limit: fueling, sleep, game-day work, pain,
+# blocked activities and the shared budget are settled first and in the same way for every goal.
+goals:
+  catalog:
+    # words:   how people usually write it
+    # metric:  the test that shows progress, when there is one
+    # in_play: a game skill, so it matters more as a game comes close
+    # area:    where it sits in setup: speed, vertical_jump, agility or skills
+    - {id: free_throws, area: skills, label: Free-throw accuracy, words: [free throw, free-throw, foul shot], in_play: true}
+    - {id: shooting, area: skills, label: Shooting accuracy, words: [shooting, three-point, three point, jump shot, jumper], in_play: true}
+    - {id: finishing, area: skills, label: Finishing ability, words: [finish, layup, lay-up], in_play: true}
+    - {id: first_step, area: speed, label: First-step explosiveness, words: [first step, first-step, explosive, acceleration], metric: sprint_10yd_s}
+    - {id: vertical_jump, area: vertical_jump, label: Vertical jump, words: [vertical, jump higher, dunk], metric: vertical_jump_in}
+    - {id: lateral_quickness, area: agility, label: Lateral quickness, words: [lateral, side to side, side-to-side], metric: shuttle_5_10_5_s}
+    - {id: change_of_direction, area: agility, label: Change of direction, words: [change of direction, cutting, agility], metric: shuttle_5_10_5_s}
+
+  # Points are added up per goal. Every one is shown to the athlete with its reason.
+  points:
+    order: [40, 30, 20, 15, 10]     # the athlete's first goal, second goal, and so on
+    per_test_error: 6               # distance to the target, counted in test errors so that tests can be compared
+    most_for_distance: 30
+    target_reached: -20
+    last_block: {improved: 10, no_clear_change: -5, declined: -5, inconclusive: 0}
+    deadline: 10                    # the target date is close
+    deadline_days: 21
+    game_close: 10                  # a game skill, and a game is close
+    game_close_hours: 168
+
+  # Work that serves none of the athlete's goals may still keep the body ticking over, up to this load.
+  maintenance_load: 120

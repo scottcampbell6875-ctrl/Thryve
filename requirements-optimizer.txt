@@ -1,0 +1,2 @@
+# Optional: the OR-Tools CP-SAT solver (THRYVE_SOLVER=cpsat). The built-in exact solver needs nothing.
+ortools>=9.10,<10

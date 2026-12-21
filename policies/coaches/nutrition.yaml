@@ -1,0 +1,87 @@
+id: nutrition
+name: Nutrition Coach
+enabled: true
+color: 3
+reads: [breakfast, hydration, hours_to_next_game, games_next_12h]
+# Every option declares its activity: physical, rest, fueling or seated. Safety rules act on it, not on load
+# or tags, so a warm-up with no training load is still physical activity.
+needs:
+  - id: fuel_first
+    title: Fuel before activity
+    priority: 10
+    goals: [Fueling]
+    responds_to: [breakfast_skipped]
+    options:
+      - id: replace_breakfast
+        title: Eat the missed meal first
+        detail: A familiar meal with carbohydrate and some protein, plus water. Nothing new today.
+        rationale: Activity waits until the missed meal is replaced.
+        when: {metric: breakfast, op: eq, value: skipped}
+        minutes: 30
+        tags: [fueling]
+        activity: fueling
+        provides: [fueled]
+        anchor: {at: session}
+      - id: pre_session_snack
+        title: Pre-session snack and water
+        detail: A small, familiar carbohydrate snack.
+        rationale: Tops up energy before the session.
+        when: {not: {metric: games_next_12h, op: gte, value: 1}}
+        minutes: 15
+        tags: [fueling]
+        activity: fueling
+        provides: [fueled]
+        anchor: {at: session}
+  - id: hydration
+    title: Hydration
+    priority: 11
+    goals: [Fueling]
+    responds_to: [hydration_limited]
+    options:
+      - id: rebuild_fluids
+        title: Rebuild fluids steadily
+        detail: Keep a bottle nearby and sip regularly, with meals and between activities. Avoid catching up all at once.
+        rationale: Hydration has been limited and needs to recover before competition.
+        when: {metric: hydration, op: eq, value: limited}
+        tags: [fueling]
+        activity: fueling
+        anchor: {at: all_day}
+      - id: maintain_fluids
+        title: Keep normal hydration habits
+        detail: Drink with meals and around training.
+        rationale: Maintains what is already working.
+        tags: [fueling]
+        activity: fueling
+        anchor: {at: all_day}
+  - id: game_fueling
+    title: Pre-game fueling
+    priority: 12
+    goals: [Tournament preparation]
+    when: {metric: games_next_12h, op: gte, value: 1}
+    responds_to: [game_within_12h, congested_schedule]
+    options:
+      - id: pre_game_meal
+        title: Pre-game carbohydrate top-up
+        detail: Familiar, easy-to-digest food and fluids. Keep it light if the last meal was recent.
+        rationale: Restores energy ahead of each game.
+        minutes: 30
+        tags: [fueling]
+        activity: fueling
+        anchor: {at: game, offset_min: -120}
+  - id: recovery_meal
+    title: Recovery meal
+    priority: 45
+    goals: [Recovery]
+    when: {not: {metric: games_next_12h, op: gte, value: 1}}
+    responds_to: [breakfast_skipped, hydration_limited]
+    options:
+      - id: balanced_recovery_meal
+        title: Recovery meal
+        detail: Carbohydrate, protein and fluids after the last activity of the session.
+        rationale: Supports recovery for the next day.
+        minutes: 30
+        tags: [fueling]
+        activity: fueling
+        start_after: [fueled, session_done]
+        gap_after_required_min: 30
+        anchor: {at: session}

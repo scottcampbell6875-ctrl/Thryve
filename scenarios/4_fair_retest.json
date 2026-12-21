@@ -1,0 +1,23 @@
+{
+  "id": "retest_fair",
+  "order": 4,
+  "title": "Re-test day",
+  "description": "Two weeks after the tournament. Rested, and the jump block has ended.",
+  "clock": {"at": "2027-07-24T10:00:00-04:00"},
+  "steps": [
+    {"do": "session", "option": "planned_power_speed", "title": "Planned plyometrics and speed session", "days": ["2027-07-06", "2027-07-13", "2027-07-16"]}
+  ],
+  "events": [
+    {"source": "training_plan", "minutes_ago": 60, "payload": {"components": ["skills"], "reason": "Testing replaces the power session today"}},
+    {"source": "daily_checkin", "minutes_ago": 90, "payload": {"sleep_hours": 8.5, "fatigue_1_to_10": 2}},
+    {"source": "performance_test", "minutes_ago": 45, "payload": {"test": "vertical_jump", "inches": 33.5}, "device": {"protocol": "vertical-jump-v1", "verified_by": "Test administrator"}},
+    {"source": "performance_test", "minutes_ago": 30, "payload": {"test": "sprint_10yd", "seconds": 1.72}, "device": {"protocol": "sprint-10yd-v1", "verified_by": "Test administrator"}},
+    {"source": "performance_test", "minutes_ago": 15, "payload": {"test": "shuttle_5_10_5", "seconds": 4.62}, "device": {"protocol": "shuttle-5-10-5-v1", "verified_by": "Test administrator"}},
+    {"source": "camera_biomechanics", "minutes_ago": 30, "payload": {"first_step_accel_change_pct": 1, "tracking_confidence": 0.93}, "device": {"vendor": "sim-camera", "protocol": "first-step-v1"}},
+    {"source": "pressure_wearable", "minutes_ago": 30, "payload": {"left_right_asymmetry_pct": 5, "ground_contact_time": "baseline", "signal_quality": 0.95, "calibrated": true}, "device": {"vendor": "sim-insole", "firmware": "1.0"}},
+    {"source": "training_log", "minutes_ago": 960, "payload": {"lower_body_load": "light"}},
+    {"source": "skill_tracking", "minutes_ago": 960, "payload": {"shooting_under_fatigue": "stable"}},
+    {"source": "nutrition_log", "minutes_ago": 60, "payload": {"breakfast": "eaten", "hydration": "adequate"}},
+    {"source": "mental_checkin", "minutes_ago": 60, "payload": {"recruiting_stress": "typical"}}
+  ]
+}

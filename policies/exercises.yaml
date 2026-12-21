@@ -1,0 +1,100 @@
+# ILLUSTRATIVE ONLY. Exercise instructions and approved easier versions, written for the demo.
+# A qualified coach has to review these before real use.
+# During a session the athlete may only do an exercise as written, swap to its `easier` version, or skip it.
+exercises:
+  "Snap-down to a stuck landing":
+    how: Stand tall with arms up, then drop fast into an athletic stance and freeze. Knees stay over toes, chest up.
+    easier: {name: "Slow squat to a held athletic stance", dose: "3 x 5"}
+  "Drop landing from a 12 in box":
+    how: Step off the box, land softly on both feet at the same time and hold for two seconds. Quiet landing, knees in line.
+    easier: {name: "Drop landing from a 6 in step", dose: "3 x 4"}
+  "Countermovement jump onto a box, step down":
+    how: Quick dip, swing the arms and jump onto the box. Land softly, stand up, then step down. Never jump down.
+    easier: {name: "Countermovement jump in place, stick the landing", dose: "3 x 3"}
+  "Pogo hops":
+    how: Small, quick hops off the balls of the feet with stiff ankles. Stay tall and keep contacts short.
+    easier: {name: "Ankle bounces, feet stay close to the ground", dose: "2 x 10"}
+  "Rear-foot split squat":
+    how: Back foot on a bench, lower until the front thigh is about level, then drive up through the front heel.
+    easier: {name: "Split squat, both feet on the floor", dose: "3 x 6 each leg"}
+  "Two-step approach jump":
+    how: Two quick steps, plant both feet and jump as high as you can. Land on both feet and stick it.
+    easier: {name: "Standing jump, land and stick", dose: "3 x 3"}
+  "Depth jump from a 12 in box":
+    how: Step off, and as soon as the feet touch, jump straight up. Spend as little time on the ground as you can.
+    easier: {name: "Drop landing from a 12 in box", dose: "3 x 4"}
+  "Mini-hurdle hops, quick contacts":
+    how: Hop over a row of low hurdles on both feet. Short, springy contacts, arms help the rhythm.
+    easier: {name: "Line hops forward and back", dose: "3 x 6"}
+  "Light trap-bar jump":
+    how: Hold a light trap bar, dip and jump. Land softly in the same spot and reset before the next rep.
+    easier: {name: "Body-weight squat jump", dose: "3 x 4"}
+  "Single-leg landing hold":
+    how: Hop forward a short distance and land on one leg. Hold for three seconds with the knee in line with the foot.
+    easier: {name: "Single-leg balance hold", dose: "2 x 20 s each leg"}
+  "Wall drill, march to switch":
+    how: Lean into a wall at about 45 degrees. March one knee up, then switch legs quickly. Body stays in a straight line.
+    easier: {name: "Wall drill, march only", dose: "3 x 20 s"}
+  "Falling start, 10 yd":
+    how: Stand tall, lean forward until you have to step, then sprint 10 yards. Push the ground back, don't reach.
+    easier: {name: "Falling start, 5 yd at 70%", dose: "4 reps"}
+  "Half-kneeling start, 10 yd":
+    how: Start on one knee, then drive up and out into a 10-yard sprint. Stay low for the first few steps.
+    easier: {name: "Half-kneeling start, 5 yd at 70%", dose: "3 reps"}
+  "Light sled push, 10 yd":
+    how: Push a lightly loaded sled with a forward lean and short, powerful steps. Keep the hips under you.
+    easier: {name: "Wall push march", dose: "3 x 15 s"}
+  "Reactive start to a partner's cue, 10 yd":
+    how: Wait in an athletic stance and sprint on your partner's clap or point. React, don't guess.
+    easier: {name: "Reactive start to a cue, 5 yd at 70%", dose: "4 reps"}
+  "Ball-drop sprint":
+    how: A partner drops a ball from shoulder height. Sprint and catch it before the second bounce.
+    easier: {name: "Ball-drop sprint from a shorter distance", dose: "4 reps"}
+  "Closeout to first-step drive":
+    how: Close out to a spot with short, choppy steps, then explode into a first-step drive past it.
+    easier: {name: "Closeout only, no drive", dose: "3 each side"}
+  "Flying 10 yd at 90%":
+    how: Build up over 15 yards, then hold close to top speed for 10 yards. Relaxed shoulders and face.
+    easier: {name: "Flying 10 yd at 75%", dose: "3 reps"}
+  "Box jump, step down":
+    how: Jump onto a box from a standing start, land quietly, stand up and step down.
+    easier: {name: "Lower box jump, step down", dose: "3 x 3"}
+  "Ankle-hop series":
+    how: Hop in place, forward and side to side using mostly the ankles. Quick and light.
+    easier: {name: "Ankle bounces in place", dose: "2 x 10"}
+  "Goblet squat":
+    how: Hold a weight at your chest and squat to a comfortable depth with the chest up and heels down.
+    easier: {name: "Body-weight box squat", dose: "3 x 8"}
+  "Medicine-ball scoop toss":
+    how: Hold a light medicine ball low, dip and throw it up and back with a full hip extension.
+    easier: {name: "Medicine-ball chest pass to a wall", dose: "3 x 5"}
+  "A-skip to sprint, 10 yd":
+    how: A-skip for a few yards with tall posture, then switch into a 10-yard sprint.
+    easier: {name: "A-skip only", dose: "3 x 10 yd"}
+  "Push-up start, 10 yd":
+    how: Start in a push-up position, pop up and sprint 10 yards. Stay low through the first steps.
+    easier: {name: "Push-up start, 5 yd at 70%", dose: "3 reps"}
+  "Partner-chase start, 10 yd":
+    how: Start a yard behind a partner and chase them over 10 yards when they go.
+    easier: {name: "Partner-chase start at 70%", dose: "3 reps"}
+  "Crossover step to sprint, 5 yd":
+    how: From a defensive stance, open the hip, cross over and sprint 5 yards. Push off the inside foot.
+    easier: {name: "Crossover step and stop", dose: "3 each side"}
+  "Lateral bound and stick":
+    how: Bound sideways from one leg to the other and hold the landing for two seconds.
+    easier: {name: "Lateral step and stick", dose: "3 x 4 each side"}
+  "Lateral bound to a stuck landing":
+    how: Push off one leg to the side and land on the other. Freeze the landing with the knee over the foot.
+    easier: {name: "Lateral step and stick", dose: "3 x 4 each side"}
+  "Decelerate to a stop from 10 yd":
+    how: Jog into a 10-yard build-up, then stop under control in three or four steps, low and balanced.
+    easier: {name: "Decelerate from a 5 yd jog", dose: "4 reps"}
+  "Defensive slide start, 5 yd":
+    how: Stay low in a defensive stance and slide 5 yards fast without crossing your feet.
+    easier: {name: "Defensive slide at 70%", dose: "3 each side"}
+  "5-10-5 shuttle at 80%":
+    how: Run 5 yards, touch the line, run 10 the other way, touch, and finish with 5. Stay low on the turns.
+    easier: {name: "5-10-5 shuttle walk-through at 60%", dose: "3 reps"}
+  "Resisted band march":
+    how: With a band around the hips held by a partner, march forward with a strong forward lean.
+    easier: {name: "Wall drill, march only", dose: "3 x 20 s"}

@@ -1,0 +1,13 @@
+# Labels follow the brief: what works here, what is planned for V1, and what is later.
+buildings:
+  - {name: Thryve Copilot, purpose: Guides you and answers from your own record, status: Working in this prototype, label: Initial Consumer Product, link: "#copilot"}
+  - {name: Performance Lab, purpose: "Testing, training blocks and fair re-tests", status: Working in this prototype, label: Initial Consumer Product, link: "#development"}
+  - {name: Nutrition Center, purpose: Fueling around training and games, status: Daily plan only, label: Initial Consumer Product, link: "#engine"}
+  - {name: Mental Performance, purpose: Composure and pressure, status: Daily plan only, label: Initial Consumer Product, link: "#engine"}
+  - {name: Stadium, purpose: Achievements backed by evidence, status: Working in this prototype, label: Initial Consumer Product, link: "#passport"}
+  - {name: Leadership, purpose: Communication and leading a team, status: Planned, label: Initial Consumer Product, link: ""}
+  - {name: Recruiting, purpose: "Fit, outreach and timelines", status: Planned, label: Initial Consumer Product, link: ""}
+  - {name: NIL Professor, purpose: NIL education, status: Planned, label: Initial Consumer Product, link: ""}
+  - {name: NIL Agent, purpose: Preparing for opportunities, status: Planned, label: Initial Consumer Product, link: ""}
+  - {name: Brand Manager, purpose: Telling your story, status: Planned, label: Initial Consumer Product, link: ""}
+  - {name: Network Host, purpose: Building relationships, status: Planned, label: Initial Consumer Product, link: ""}

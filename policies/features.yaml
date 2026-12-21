@@ -1,0 +1,40 @@
+# Which derived athlete-state features may reach a decision, and how far. ILLUSTRATIVE approvals.
+#
+#   information_only           shown in the athlete state, never used by a decision
+#   approved_for_development   may size gaps and judge training blocks, never today's safety limits
+#   approved_for_caution       may tighten today's limits, by at most the amount named here
+#
+# Nothing here can loosen a limit. The loader refuses an effect on anything other than an approved shift, and caps
+# it at 2 effort points or 25% of the training budget. A real approval names the validation study behind it.
+# Sources that disagree about a safety-critical thing are handled in fusion.yaml, as rules, not as a learned feature.
+features:
+  - id: fatigue_sustained_rise
+    kind: shift
+    metric: fatigue
+    direction: up
+    min_change: 2          # points on the 1-10 scale
+    status: approved_for_caution
+    approved_by: Demo sports scientist (simulated approval)
+    evidence: "Fatigue has stayed above this athlete's usual level for several days in a row"
+    max_rpe_reduction: 1
+  - id: sleep_sustained_drop
+    kind: shift
+    metric: sleep_hours
+    direction: down
+    min_change: 1.0        # hours a night
+    status: approved_for_caution
+    approved_by: Demo sports scientist (simulated approval)
+    evidence: "Sleep has stayed below this athlete's usual level for several nights in a row"
+    max_load_reduction_pct: 10
+  - id: test_ability_estimate
+    kind: estimate
+    status: approved_for_development
+    evidence: "Kalman ability estimates may size gaps; the result of a block is still judged on fair tests"
+  - id: daily_trends
+    kind: trend
+    status: information_only
+    evidence: "EWMA trends are shown to the athlete; no decision uses them until validated"
+  - id: personal_baselines
+    kind: baseline
+    status: information_only
+    evidence: "Usual ranges are shown to the athlete; no decision uses them until validated"

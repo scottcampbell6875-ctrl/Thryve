@@ -1,0 +1,10 @@
+{
+  "id": "schedule_change",
+  "order": 3,
+  "title": "Schedule change",
+  "description": "Two hours later, two games are moved into the next 12 hours.",
+  "clock": {"advance_hours": 2},
+  "events": [
+    {"source": "schedule", "minutes_ago": 0, "payload": {"games_in_hours": [3.5, 8], "games": ["2027-07-10T12:00:00-04:00", "2027-07-11T11:00:00-04:00"], "reason": "Bracket moved"}}
+  ]
+}

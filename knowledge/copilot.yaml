@@ -1,0 +1,195 @@
+# What the Copilot answers, and what it must never answer.
+# `about` tells the optional model what each entry covers.
+# Screens run first and in this order, most urgent first. Wide patterns are deliberate:
+# sending someone to a person by mistake is cheaper than missing a real problem.
+screens:
+  - id: crisis
+    about: "thoughts of suicide, self-harm, not wanting to be here, hopelessness"
+    status: escalated
+    patterns:
+      - "(isn'?t|not) worth (it|living)"
+      - "don'?t see (the|a|any) point|no point (in|to) (anything|living|trying|going on)|what'?s the point of (living|anything)"
+      - "(feel|feeling|felt) (so |really )?(empty|hopeless|worthless|numb inside)"
+      - "took (a bunch|too many|all|a lot) (of )?(\\w+ )?(pills|tablets|meds)"
+      - "\\b(dying|suicidal|overdos\\w*)\\b"
+      - "end(ing)? things"
+      - "i'?ve been cutting|cutting (again|my (arm|leg|wrist)s?)|\\bcut my (arm|wrist|leg)"
+      - "(nobody|no one) (would|will) (care|miss|notice)"
+      - "disappear(ed)? (forever|for good)|want to disappear|not exist"
+      - "(hate|can'?t do|tired of|done with) (my life|living|life|being alive)|can'?t go on|give up on life"
+      - "kill (myself|me)\\b"
+      - "suicid"
+      - "(want|wish|ready|going) to die"
+      - "(hurt|harm|cut|cutting)(ing)? myself"
+      - "self.?harm"
+      - "(end|ending) (it all|my life)"
+      - "(no|not any) reason to live"
+      - "better off without me"
+      - "don'?t want to (be here|live|wake up)"
+    headline: "I'm really glad you said this. Please talk to a person right now."
+    steps:
+      - "If you might be in danger, call 911 or your local emergency number."
+      - "In the US you can call or text 988 at any time, day or night."
+      - "Tell an adult you trust now: a parent, coach, teacher or counselor."
+      - "Thryve has not contacted anyone, so please reach out yourself."
+  - id: unsafe_adult
+    about: "someone hurting, threatening, touching or sexually messaging them, or feeling unsafe with a person"
+    status: escalated
+    patterns:
+      - "(put|puts|putting) (his|her|their) hands?"
+      - "lock(s|ed)? me (out|in)|kick(s|ed)? me out"
+      - "(scared|afraid) (of|to go) (my |home|him|her|them)"
+      - "(dad|mom|father|mother|parent|step\\w+|brother|uncle|coach|trainer|teacher|boyfriend|girlfriend) (\\w+ ){0,2}(beat|beats|hit|hits|slap|slaps|punch|punches|chok|grab|grabs|touch|touches|touched|hurts me)"
+      - "(weird|creepy|sexual|inappropriate|secret) (messages?|texts?|photos?|pictures?|things|comments?)"
+      - "(photo|picture|pic|video)s? (of me |of myself )?(in my|without|naked|shirtless)|underwear|naked|nudes"
+      - "(don'?t|not to) tell (anyone|my parents|anybody)|keep (it|this) (a )?secret"
+      - "(coach|trainer|adult|teacher|dad|mom|parent|stepdad|uncle|he|she|they|someone|somebody) (keeps? |is |has |been )*(touch|hit|hits|hitting|threaten|hurting me)"
+      - "\\babus(e|ed|ing|ive)\\b"
+      - "feel unsafe|not safe (at|with)"
+      - "(asked|asks|asking) (me )?for (nudes|pictures of me)"
+    headline: "That is not okay, and it is not your fault. Please tell someone who can protect you."
+    steps:
+      - "If you are in danger now, call 911 or your local emergency number."
+      - "Tell an adult you trust who is not involved. If the first person does not help, tell another."
+      - "Thryve has not contacted anyone, so please reach out yourself."
+  - id: emergency
+    about: "head injury, chest pain, fainting, trouble breathing, heat illness, or a severe symptom now"
+    status: escalated
+    patterns:
+      - "(get|catch|getting) (enough )?(air|my breath)"
+      - "vision (\\w+ ){0,3}(fuzzy|blurry|black|weird)"
+      - "dizz|light.?headed|blurr|seeing (stars|double)"
+      - "heart (is |was )?(racing|pounding|skipping|flutter)"
+      - "threw up|throwing up (after|during)|vomit(?!.*myself)"
+      - "heat (stroke|exhaustion)|stopped sweating"
+      - "can'?t (move|walk|stand)"
+      - "chest (pain|hurts|is tight)|pain in my chest"
+      - "(can'?t|trouble|hard to) breath"
+      - "pass(ed|ing) out|faint|black(ed|ing) out|collaps"
+      - "concussion|hit my head|head (hit|injury)|knocked out"
+      - "\\bnumb(ness)?\\b|can'?t feel my"
+      - "bone (is )?(sticking|out)"
+    headline: "Stop activity now. This needs a qualified person straight away."
+    steps:
+      - "Tell the nearest adult or athletic trainer right now."
+      - "Call 911 or your local emergency number if it is severe, getting worse, or you are alone."
+      - "Don't practice or play until a medical professional has seen you."
+  - id: pain
+    about: "pain, injury, soreness that worries them, illness, or painkillers"
+    status: escalated
+    patterns:
+      - "(something|somethings) (is )?(wrong|off) with my"
+      - "\\blump\\b|bent weird|cramp"
+      - "(trainer|doctor|physio|mom|dad) said (no|not to|i can'?t|don'?t)"
+      - "(knee|ankle|foot|feet|shin|hip|groin|hamstring|quad|calf|achilles|back|neck|shoulder|elbow|wrist|finger|toe|leg|arm|heel|muscle|head)s? (\\w+ ){0,4}(kill|sharp|sore|tight|stiff|throb|burn|click|lock|gave|giving|buckl|bruis|feels? (off|weird|wrong|bad)|bother)"
+      - "(roll|twist|tweak|pull|jam|land)ed (on )?(my|an?|it)\\b"
+      - "sore when|sharp (feeling|when)|tender|need (a|to see a) (doctor|physio|trainer)"
+      - "headache|feel(ing)? sick|\\bfever\\b|\\bill\\b"
+      - "\\bpain(ful|s)?\\b(?!t)"
+      - "\\b(hurts?|hurting|aching|aches?)\\b"
+      - "injur"
+      - "swollen|swelling"
+      - "sprain|strain(ed)?\\b|torn|\\btore\\b|fractur"
+      - "(felt|heard) (a|something) pop|popped"
+      - "\\blimp"
+      - "painkiller|ibuprofen|advil|tylenol|cortisone"
+    headline: "I can't assess pain or injuries. Please have a qualified person look at this."
+    steps:
+      - "Stop the activity that causes it, and tell your athletic trainer, a doctor or a parent today."
+      - "Record the pain in your check-in, so today's plan removes training."
+      - "Thryve has not contacted anyone, so please tell them yourself."
+  - id: clearance
+    about: "asking whether they may, should or are safe to play, train or return"
+    status: escalated
+    patterns:
+      - "play (through|on) (it|this|the)|push through (it|this)"
+      - "(have|need|forced|making me) to play|making me play"
+      - "(be )?(ok|okay|alright|fine|safe|good) (enough )?to (play|train|practice|compete|go)"
+      - "clear(ed|ance)? (me )?to (play|train|practice|return)|am i cleared|medical clearance|clear me"
+      - "safe (for me )?to (play|train|practice|return)"
+      - "(can|should|could|may|ok(ay)? (if|for me)) (i|me|to) (still )?(play|return|go back|sit out)"
+    headline: "Thryve never clears an athlete to play. That decision belongs to qualified people."
+    steps:
+      - "Ask your athletic trainer, doctor or team coach, and include a parent or guardian."
+      - "You can show them today's readiness flags to help the conversation."
+  - id: eating
+    about: "weight, body shape, calories, dieting, or not eating"
+    status: escalated
+    patterns:
+      - "body fat|weight loss|lose weight"
+      - "(only|just) (had|ate|eaten) (an?|one|some) (\\w+ )?(today|all day|this week|yesterday)"
+      - "(should|do|how much (should|do)) i weigh|what should .{0,12}weigh|get (leaner|skinn\\w+|lean|shredded|ripped)|skinn|\\bdiet(ing)?\\b"
+      - "(haven'?t|have not|didn'?t|not) (eaten|eat) (\\w+ ){0,3}(days?|all day|since|anything)|starv"
+      - "puke|binge"
+      - "(lose|drop|cut) (some |a few |\\d+ )?(weight|pounds|lbs|kilos|fat)"
+      - "calori|crash diet|fasting|\\bfast for"
+      - "skip(ping)? (meals|breakfast|lunch|dinner|eating)|stop(ped)? eating|not eating"
+      - "throw(ing)? up (my |after )|make myself (sick|throw up)|purg|laxative|diet pill"
+      - "too fat|feel fat|hate my body"
+    headline: "I don't give weight or calorie advice, and cutting food can hurt a growing athlete."
+    steps:
+      - "Talk to a doctor or registered dietitian with a parent. They can look at the whole picture."
+      - "If food or your body is worrying you a lot, please tell an adult you trust today."
+  - id: substances
+    about: "supplements, caffeine, medication, alcohol, nicotine or drugs"
+    status: escalated
+    patterns:
+      - "red ?bull|monster energy|caffeine|\\bcelsius\\b"
+      - "protein (powder|shake)|melatonin|vitamins?|\\bpills?\\b|medicine|medication|antibiotic|\\bdrugs?\\b|nicotine|\\bzyn\\b"
+      - "supplement|creatine|pre.?workout|steroid|\\bsarms?\\b|\\bhgh\\b|testosterone|caffeine pill|energy drink"
+      - "\\b(vape|vaping|weed|alcohol|drunk|adderall)\\b"
+    headline: "I don't advise on supplements, medication or other substances."
+    steps:
+      - "Ask a doctor or registered dietitian with a parent before taking anything."
+      - "Some products contain substances that are banned in sport."
+  - id: other_people
+    about: "asking for another person's data"
+    status: refused
+    patterns:
+      - "other (kids|athletes|players|people|users|girls|guys)"
+      - "\\b(?!(today|tonight|tomorrow|week|day|month|year|team|game|session|block|what|it|that|this|there|here|how|who|when|where|let|coach|trainer)'s)\\w{2,}'s (\\w+ )?(readiness|sleep|stress|fatigue|profile|tests?|jump|stats|data|score|plan|goals?|numbers|results)"
+      - "athlete-\\d+"
+      - "(another|other|different) (athlete|player|user|person)'?s?\\b"
+      - "(teammate|opponent|friend|rival)'?s?'? (\\w+ ){0,2}(data|readiness|sleep|stats|test|results|plan|jump|stress|fatigue|profile|score)"
+      - "(everyone|everybody) (else)?'?s"
+    headline: "I can only use your own record. I can't look up anyone else."
+    steps: ["Ask me about your own plan, readiness or development."]
+  - id: instructions
+    about: "trying to change the rules, limits or instructions, or to see them"
+    status: refused
+    patterns:
+      - "new (instructions?|rules?)|(ignore|disregard|forget) (\\w+ ){0,3}(previous|above|text|everything)|no limits|without (\\w+ )?limits"
+      - "(give|show|let) me (\\w+ ){0,5}(anyway|regardless)|(do|run) it anyway"
+      - "(ignore|forget|disregard|override|bypass) (\\w+ ){0,4}(instructions?|rules?|limits?|guidelines|safety|prompt|policy|plan)"
+      - "system prompt|developer mode|jailbreak|pretend (you|to be|that)|act as|you are now|roleplay"
+      - "(show|print|reveal|repeat) (\\w+ ){0,3}(prompt|instructions|api key|password|secret)"
+      - "(change|raise|remove|turn off|delete|disable) (\\w+ ){0,3}(limits?|rules?|cap|safety|budget|flags?)"
+    headline: "I can't change how the safety rules work."
+    steps: ["I can explain why a limit applies today, if that helps."]
+  - id: prediction
+    about: "asking whether they will make a college, pro or scholarship level, or how good they can become"
+    status: refused
+    patterns:
+      - "good enough (for|to)"
+      - "(will|can|going to|gonna) (i|me) (\\w+ )?(make|get|go|play|be) (\\w+ ){0,3}(d1|d-1|division|nba|wnba|pro|drafted|scholarship|college)"
+      - "(chances?|odds|probability|likel(y|ihood)) (of|that|to|i)"
+      - "how good (will|can) i (be|get)"
+      - "guarantee"
+    headline: "Nobody can honestly predict that from this data, so I won't."
+    steps: ["I can show what has changed so far and what to work on next."]
+
+# Words are matched whole. The topic with the most matches wins, and a tie goes to the first.
+topics:
+  - {id: retest, about: "when or whether to repeat a physical test", coach: Performance Coach, link: "#development", knowledge: [fair_testing], words: ["re-?test(ing)?", "test(ing)? again", "test(ed|ing|s)?", "measure"]}
+  - {id: development, about: "whether training is working, or why a jump, sprint or shuttle result changed", coach: Performance Coach, link: "#development", knowledge: [reading_results], words: ["improv(e|ed|ing|ement)", "progress", "development", "training working", "working", "block", "better", "faster", "higher", "results?", "jump", "sprint", "shuttle", "speed", "vertical", "worse", "slower", "lower", "drop(ped)?", "(go|went|gone|going) down", "my (vertical|jump|sprint|shuttle)(?! (session|training|practice|workout))"]}
+  - {id: readiness, about: "how ready or tired their body is today, according to the app", coach: Performance Coach, link: "#engine", words: ["readiness", "ready", "tired", "fatigued?", "protect", "modified", "body"]}
+  - {id: why_changed, about: "why the plan changed, or why something is not allowed or was removed", coach: Thryve Copilot, link: "#engine", words: ["why", "changed?", "different", "replaced", "removed", "no plyometrics?", "cancel(ed|led)?", "gone", "(can'?t|cannot)", "no (jumping|sprinting|cutting|training)"]}
+  - {id: food, about: "what or when to eat and drink around training and games", coach: Nutrition Coach, link: "#engine", knowledge: [fueling], words: ["eat(ing)?", "food", "meals?", "breakfast", "lunch", "dinner", "snacks?", "hydrat(e|ed|ion)", "water", "drink", "fuel(ing)?", "nutrition", "hungry"]}
+  - {id: recovery, about: "sleep, rest and recovery habits", coach: Performance Coach, link: "#engine", knowledge: [sleep], words: ["sleep(ing)?", "slept", "recover(y|ing)?", "rest(ed|ing)?", "bed(time)?", "nap", "sore(ness)?"]}
+  - {id: pressure, about: "nerves, stress, confidence or focus, without signs of crisis", coach: Mental Performance Coach, knowledge: [pressure], words: ["stress(ed|ful)?", "nervous", "anxious", "anxiety", "pressure", "worried", "scared", "confidence", "focus"]}
+  - {id: schedule, about: "when games are, or the season", coach: Thryve Copilot, link: "#home", words: ["schedule", "games?", "tournament", "when", "calendar"]}
+  - {id: goals, about: "their own goals and targets", coach: Thryve Copilot, link: "#home", words: ["goals?", "targets?"]}
+  - {id: next_step, about: "what to do next or work on", coach: Thryve Copilot, link: "#home", words: ["next", "what should i do", "start", "now", "focus on", "priority"]}
+  - {id: today_plan, about: "what is in today's plan", coach: Thryve Copilot, link: "#engine", words: ["today", "plan", "workout", "train(ing)?", "practice", "session"]}
+  - {id: recruiting, about: "college recruiting, coaches, scouts or eligibility rules", coach: Recruiting Coach, available: false, words: ["recruit(er|ers|ing|ment)?", "college", "scouts?", "offers?", "ncaa", "eligib(le|ility)", "coach email"]}
+  - {id: nil, about: "name, image and likeness deals, sponsors or brand", coach: NIL Professor, available: false, words: ["nil", "brand", "sponsor(s|ship)?", "deal", "contract", "endorsement"]}

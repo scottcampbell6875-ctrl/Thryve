@@ -1,0 +1,34 @@
+# Sensor fusion: how far each reading is trusted when sources disagree. ILLUSTRATIVE.
+# Reliability R = Q x T x P x C x H x M, each between 0 and 1:
+#   Q measurement quality   T freshness   P provenance   C calibration   H the source's own track record
+#   M how directly it measures the thing in question
+# These factors must be calibrated against real data before anyone relies on them.
+# A conflict in a safety-critical group is never resolved by the numbers: the cautious reading stands and a
+# qualified person is asked to look. Only groups that are not safety-critical are settled by reliability.
+fusion:
+  provenance: {verified: 1.0, connected: 0.9, self_entered: 0.6}
+  quality: {good: 1.0, low: 0.3}
+  calibration_unknown: 0.8
+  measures: {direct: 1.0, related: 0.7, subjective: 0.6}
+  min_reliability: 0.35
+  history_days: 42
+  phenomena:
+    - id: lower_limb_loading
+      title: Left/right loading
+      safety_critical: true
+      members:
+        - {metric: loading_asymmetry_pct, concern: {metric: loading_asymmetry_pct, op: gte, value: 15}, measures: direct}
+        - {metric: camera_asymmetry_pct, concern: {metric: camera_asymmetry_pct, op: gte, value: 15}, measures: direct}
+        - {metric: legs_feel, concern: {any: [{metric: legs_feel, op: eq, value: heavy}, {metric: legs_feel, op: eq, value: sore}]}, measures: subjective}
+      # Applied before coordination, whichever source raised the warning. Context severity: the limits apply
+      # without counting the same warning twice toward the band.
+      while_unresolved:
+        evidence: "Sources disagree about left/right loading; the cautious reading stands"
+        block_tags: [jump, sprint, cut, high_intensity]
+        review: {audience: Athletic trainer, reason: "Sources disagree about left/right loading. Look before any high-impact work. This reading is not a diagnosis."}
+    - id: explosiveness
+      title: Explosiveness
+      safety_critical: false
+      members:
+        - {metric: vertical_jump_change_pct, concern: {metric: vertical_jump_change_pct, op: lte, value: -5}, measures: related}
+        - {metric: first_step_accel_change_pct, concern: {metric: first_step_accel_change_pct, op: lte, value: -5}, measures: related}

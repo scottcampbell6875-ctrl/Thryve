@@ -1,0 +1,34 @@
+# Ships disabled. Enable it live to add a fourth coach with no engine change.
+id: mental
+name: Mental Performance Coach
+enabled: false
+color: 4
+reads: [recruiting_stress, hours_to_next_game, games_next_12h]
+# Every option declares its activity: physical, rest, fueling or seated. Safety rules act on it, not on load
+# or tags, so a warm-up with no training load is still physical activity.
+needs:
+  - id: composure_routine
+    title: Composure routine
+    priority: 55
+    goals: [Tournament preparation]
+    when: {metric: recruiting_stress, op: eq, value: elevated}
+    responds_to: [stress_elevated]
+    options:
+      - id: pre_game_reset
+        title: Pre-game breathing and cue word
+        detail: Slow breathing, one cue word, and one controllable focus for the first possession.
+        rationale: Moves attention from who is watching to what the athlete controls.
+        when: {metric: games_next_12h, op: gte, value: 1}
+        minutes: 10
+        tags: [seated]
+        activity: seated
+        anchor: {at: game, offset_min: -50}
+      - id: daily_reset
+        title: Breathing and focus routine
+        detail: Slow breathing, then write down two things within your control for tomorrow.
+        rationale: Practices the routine before it is needed on game day.
+        minutes: 10
+        tags: [seated]
+        activity: seated
+        start_after: [session_done]
+        anchor: {at: session}

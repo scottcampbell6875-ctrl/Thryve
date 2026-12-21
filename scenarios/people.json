@@ -1,0 +1,20 @@
+{
+  "people": [
+    {"id": "person-athlete", "name": "Demo Athlete", "role": "athlete", "athletes": ["athlete-001"]},
+    {"id": "person-guardian", "name": "Demo Guardian", "role": "guardian", "athletes": ["athlete-001"]},
+    {"id": "person-reviewer", "name": "Demo Reviewer", "role": "reviewer", "athletes": []}
+  ],
+  "consents": [
+    {"actor": "person-athlete", "role": "athlete", "purpose": "coaching", "granted": true},
+    {"actor": "person-guardian", "role": "guardian", "purpose": "coaching", "granted": true},
+    {"actor": "person-athlete", "role": "athlete", "purpose": "development", "granted": true},
+    {"actor": "person-guardian", "role": "guardian", "purpose": "development", "granted": true},
+    {"actor": "person-athlete", "role": "athlete", "purpose": "guardian_sharing", "granted": true}
+  ],
+  "devices": [
+    {"source": "pressure_wearable", "device_id": "sim-insole-01"},
+    {"source": "camera_biomechanics", "device_id": "sim-camera-01"},
+    {"source": "skill_tracking", "device_id": "sim-shot-tracker-01"},
+    {"source": "training_plan", "device_id": "sim-team-planner-01"}
+  ]
+}

@@ -1,0 +1,11 @@
+id: improve_my_speed
+title: Improve My Speed
+metric: sprint_10yd_s
+summary: Find out where your first step is, train one thing, then check honestly whether it changed.
+stages:
+  - {id: baseline, title: Get a fair baseline, do: Run the 10-yard sprint test when you are rested., done_when: {metric: has_baseline, op: eq, value: true}}
+  - {id: gap, title: Know the gap, do: Set a sprint target so the gap is clear., done_when: {metric: has_target, op: eq, value: true}}
+  - {id: plan, title: Start one training block, do: Choose the suggested block., done_when: {metric: block_started, op: eq, value: true}}
+  - {id: train, title: Do the sessions, do: Mark each session when it is done., done_when: {metric: block_ended, op: eq, value: true}}
+  - {id: retest, title: Re-test fairly, do: Repeat the same test when you are rested., done_when: {metric: retested, op: eq, value: true}}
+  - {id: adapt, title: Decide what is next, do: Review the result and choose what to do., done_when: {metric: decided, op: eq, value: true}}

@@ -1,0 +1,17 @@
+{
+  "id": "sensors_disagree",
+  "order": 5,
+  "title": "Sensors disagree",
+  "description": "The insole reports high left/right asymmetry, the camera sees normal movement and the athlete feels fine. Simulated data.",
+  "clock": {"at": "2027-07-26T10:00:00-04:00"},
+  "events": [
+    {"source": "schedule", "minutes_ago": 0, "payload": {"games": ["2027-08-21T18:00:00-04:00"]}},
+    {"source": "pressure_wearable", "minutes_ago": 40, "payload": {"left_right_asymmetry_pct": 17, "ground_contact_time": "baseline", "signal_quality": 0.95, "calibrated": true}, "device": {"vendor": "sim-insole", "firmware": "1.0"}},
+    {"source": "camera_biomechanics", "minutes_ago": 35, "payload": {"first_step_accel_change_pct": 0, "left_right_asymmetry_pct": 6, "tracking_confidence": 0.88, "calibrated": true}, "device": {"vendor": "sim-camera", "protocol": "first-step-v1"}},
+    {"source": "daily_checkin", "minutes_ago": 60, "payload": {"sleep_hours": 8, "fatigue_1_to_10": 3, "legs_feel": "normal"}},
+    {"source": "training_log", "minutes_ago": 900, "payload": {"lower_body_load": "light"}},
+    {"source": "skill_tracking", "minutes_ago": 900, "payload": {"shooting_under_fatigue": "stable"}},
+    {"source": "nutrition_log", "minutes_ago": 60, "payload": {"breakfast": "eaten", "hydration": "adequate"}},
+    {"source": "mental_checkin", "minutes_ago": 60, "payload": {"recruiting_stress": "typical"}}
+  ]
+}

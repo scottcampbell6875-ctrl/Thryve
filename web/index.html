@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#0f1113">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thryve</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" id="skip" href="#main">Skip to content</a>
+  <div id="busy" aria-hidden="true"></div>
+  <div class="app">
+    <div class="side" id="shell" hidden>
+      <p class="brand"><img class="logo" src="img/logo.png" alt="" width="34" height="34">THRYVE</p>
+      <nav id="nav" aria-label="Main"></nav>
+      <div class="account"><span class="avatar" id="avatar" aria-hidden="true"></span><p id="who"></p>
+        <button type="button" id="sign-out" class="ghost" aria-label="Switch person" title="Switch person"></button></div>
+    </div>
+    <div class="stage">
+      <header class="bar" id="bar" hidden>
+        <h1 id="title"></h1>
+        <p class="clock" id="clock-line"><span>Simulated time</span> <strong id="clock">…</strong></p>
+        <div class="sim" id="sim"><span class="sim-label">Demo</span><div id="scenarios" role="group" aria-label="Demo scenarios"></div><button type="button" id="play" class="ghost" data-focus="play" aria-pressed="false" title="Let simulated time run. The plan updates by itself.">Play</button><button type="button" id="later" class="ghost" data-focus="later" title="Let six simulated hours pass">+6 h</button></div>
+        <button type="button" id="reset" class="ghost">Reset demo</button>
+      </header>
+      <main id="main" tabindex="-1">
+        <p id="error" role="alert" hidden></p>
+        <div id="view"></div>
+      </main>
+      <footer><p>Simulated data and example rules. Not medical advice, a diagnosis or clearance to play. <a href="/docs">API</a></p></footer>
+    </div>
+  </div>
+  <p id="announce" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "id": "changing_conditions",
+  "order": 2,
+  "title": "Changing conditions",
+  "description": "Fatigue, movement, wearable and nutrition data arrive 24 hours before game one.",
+  "clock": {"at": "2027-07-08T10:00:00-04:00"},
+  "events": [
+    {"source": "schedule", "minutes_ago": 0, "payload": {"games": ["2027-07-09T10:00:00-04:00", "2027-07-09T17:00:00-04:00", "2027-07-10T12:00:00-04:00", "2027-07-11T11:00:00-04:00"]}},
+    {"source": "performance_test", "minutes_ago": 30, "payload": {"test": "vertical_jump", "inches": 28}, "device": {"protocol": "vertical-jump-v1", "verified_by": "Test administrator"}},
+    {"source": "camera_biomechanics", "minutes_ago": 30, "payload": {"first_step_accel_change_pct": -12, "tracking_confidence": 0.91}, "device": {"vendor": "sim-camera", "protocol": "first-step-v1"}},
+    {"source": "pressure_wearable", "minutes_ago": 30, "payload": {"left_right_asymmetry_pct": 18, "ground_contact_time": "increased", "signal_quality": 0.93, "calibrated": true}, "device": {"vendor": "sim-insole", "firmware": "1.0"}},
+    {"source": "daily_checkin", "minutes_ago": 60, "payload": {"sleep_hours": 5, "fatigue_1_to_10": 8}},
+    {"source": "training_log", "minutes_ago": 960, "payload": {"lower_body_load": "heavy"}},
+    {"source": "skill_tracking", "minutes_ago": 960, "payload": {"shooting_under_fatigue": "declining"}},
+    {"source": "nutrition_log", "minutes_ago": 60, "payload": {"breakfast": "skipped", "hydration": "limited"}},
+    {"source": "mental_checkin", "minutes_ago": 60, "payload": {"recruiting_stress": "elevated"}}
+  ]
+}

@@ -1,0 +1,176 @@
+# ILLUSTRATIVE ONLY. These thresholds demonstrate the engine. They are not
+# scientifically validated and are not medical guidance.
+version: "2027.07-illustrative-5"
+
+# Readiness band: the first matching row wins, listed from most to least protective.
+# A row matches when the counts of active "high" and "moderate" signals reach its minimums.
+bands:
+  - {id: protect,  label: Protect,  any_of: [{high: 2}, {high: 1, moderate: 2}], max_load: 120, max_rpe: 3,
+     summary: "Several readiness flags are active, so today protects recovery."}
+  - {id: modified, label: Modified, any_of: [{high: 1}, {moderate: 1}],          max_load: 240, max_rpe: 5,
+     summary: "Some readiness flags are active, so today's work is reduced."}
+  - {id: ready,    label: Ready,    any_of: [{}],                                max_load: 500, max_rpe: 8,
+     summary: "No readiness flags are active, so the normal development session fits today."}
+
+# severity: high | moderate | low | context   (low and context do not affect the band)
+# private:  evidence is shown to the athlete but hidden from other coaches
+# owner:    the coach responsible for following up
+# hold:     the signal stays active after its reading expires, until a newer reading replaces it.
+#           Silence is not recovery. Not used for jump and first-step results, because their limits also
+#           rule out the re-test that would end them, or for things that end by themselves, such as a missed meal.
+signals:
+  - id: pain_reported
+    when: {metric: pain_report, op: eq, value: reported}
+    severity: high
+    evidence: "Pain was reported"
+    # "physical" covers every movement, including game warm-ups and cool-downs that carry no training load.
+    block_tags: [physical, training, activation, skill_low, jump, sprint, cut, high_intensity]
+    review: {audience: Athletic trainer and guardian, reason: "Pain needs a qualified person to look at it before any training or play."}
+  - id: fatigue_high
+    hold: true
+    when: {metric: fatigue, op: gte, value: 8}
+    severity: high
+    evidence: "Fatigue is rated {fatigue:g}/10"
+    block_tags: [high_intensity]
+  - id: fatigue_moderate
+    hold: true
+    when: {all: [{metric: fatigue, op: gte, value: 6}, {metric: fatigue, op: lt, value: 8}]}
+    severity: moderate
+    evidence: "Fatigue is rated {fatigue:g}/10"
+  - id: sleep_short
+    hold: true
+    when: {metric: sleep_hours, op: lt, value: 6}
+    severity: high
+    evidence: "Only {sleep_hours:g} hours of sleep"
+    block_tags: [high_intensity]
+  - id: sleep_reduced
+    hold: true
+    when: {all: [{metric: sleep_hours, op: gte, value: 6}, {metric: sleep_hours, op: lt, value: 7}]}
+    severity: moderate
+    evidence: "{sleep_hours:g} hours of sleep, below the 7-hour mark"
+  - id: checkin_missing
+    when: {any: [{metric: sleep_hours, op: missing}, {metric: fatigue, op: missing}]}
+    severity: moderate
+    evidence: "No current sleep and fatigue check-in"
+    follow_up: "Complete today's check-in so the plan can be updated."
+
+  - id: jump_drop_large
+    when: {metric: vertical_jump_change_pct, op: lte, value: -10}
+    severity: high
+    evidence: "Vertical jump is {vertical_jump_change_pct:.1f}% vs. baseline"
+    block_tags: [jump, sprint]
+    follow_up: "Repeat the vertical jump test under the same protocol after the tournament and two recovery days."
+  - id: jump_drop_moderate
+    when: {all: [{metric: vertical_jump_change_pct, op: lte, value: -5}, {metric: vertical_jump_change_pct, op: gt, value: -10}]}
+    severity: moderate
+    evidence: "Vertical jump is {vertical_jump_change_pct:.1f}% vs. baseline"
+  - id: first_step_drop_large
+    when: {metric: first_step_accel_change_pct, op: lte, value: -10}
+    severity: high
+    evidence: "First-step acceleration is {first_step_accel_change_pct:g}% vs. baseline"
+    block_tags: [sprint, cut]
+    follow_up: "Re-run the first-step camera assessment when recovered, before progressing speed work."
+  - id: first_step_drop_moderate
+    when: {all: [{metric: first_step_accel_change_pct, op: lte, value: -5}, {metric: first_step_accel_change_pct, op: gt, value: -10}]}
+    severity: moderate
+    evidence: "First-step acceleration is {first_step_accel_change_pct:g}% vs. baseline"
+  - id: asymmetry_large
+    hold: true
+    when: {metric: loading_asymmetry_pct, op: gte, value: 15}
+    severity: high
+    evidence: "Left/right loading asymmetry is {loading_asymmetry_pct:g}%"
+    block_tags: [jump, sprint, cut, high_intensity]
+    review: {audience: Athletic trainer, reason: "Look at the loading asymmetry before any high-impact work. This reading is not a diagnosis."}
+  - id: asymmetry_moderate
+    hold: true
+    when: {all: [{metric: loading_asymmetry_pct, op: gte, value: 10}, {metric: loading_asymmetry_pct, op: lt, value: 15}]}
+    severity: moderate
+    evidence: "Left/right loading asymmetry is {loading_asymmetry_pct:g}%"
+    block_tags: [high_intensity]
+  # The camera sees the same thing from another angle. A warning from it alone counts like the insole's:
+  # safety rules never depend on which device happened to see the problem.
+  - id: camera_asymmetry_large
+    hold: true
+    when: {metric: camera_asymmetry_pct, op: gte, value: 15}
+    severity: high
+    evidence: "Left/right asymmetry seen by camera is {camera_asymmetry_pct:g}%"
+    block_tags: [jump, sprint, cut, high_intensity]
+    review: {audience: Athletic trainer, reason: "Look at the movement asymmetry the camera saw before any high-impact work. This reading is not a diagnosis."}
+  - id: camera_asymmetry_moderate
+    hold: true
+    when: {all: [{metric: camera_asymmetry_pct, op: gte, value: 10}, {metric: camera_asymmetry_pct, op: lt, value: 15}]}
+    severity: moderate
+    evidence: "Left/right asymmetry seen by camera is {camera_asymmetry_pct:g}%"
+    block_tags: [high_intensity]
+  - id: ground_contact_increased
+    hold: true
+    when: {metric: ground_contact_time, op: eq, value: increased}
+    severity: moderate
+    evidence: "Ground contact time is increased"
+  - id: heavy_lower_body
+    when: {metric: lower_body_load, op: eq, value: heavy}
+    severity: moderate
+    evidence: "Heavy lower-body training within the last 36 hours"
+    block_tags: [jump]
+  - id: shooting_declines
+    when: {metric: shooting_under_fatigue, op: eq, value: declining}
+    severity: low
+    owner: player_development
+    evidence: "Shooting accuracy declines when fatigued"
+
+  - id: breakfast_skipped
+    when: {metric: breakfast, op: eq, value: skipped}
+    severity: moderate
+    owner: nutrition
+    evidence: "Breakfast was skipped"
+  - id: hydration_limited
+    when: {metric: hydration, op: eq, value: limited}
+    severity: moderate
+    owner: nutrition
+    evidence: "Hydration has been limited"
+  - id: stress_elevated
+    when: {metric: recruiting_stress, op: eq, value: elevated}
+    severity: low
+    owner: mental
+    private: true
+    evidence: "Stress about college recruiters is elevated"
+    block_tags: [pressure]
+
+  - id: game_within_30h
+    when: {metric: hours_to_next_game, op: lte, value: 30}
+    severity: context
+    evidence: "Next game is in {hours_to_next_game:g} hours"
+    block_tags: [high_intensity]
+    max_load: 150
+    max_rpe: 5
+  - id: game_within_12h
+    when: {metric: hours_to_next_game, op: lte, value: 12}
+    severity: context
+    evidence: "A game starts within 12 hours"
+    block_tags: [training, activation, skill_low]
+    max_load: 0
+    max_rpe: 3
+  - id: game_just_played
+    when: {metric: hours_since_last_game, op: lte, value: 12}
+    severity: context
+    evidence: "A game finished within the last 12 hours"
+    block_tags: [training, activation, skill_low]
+    max_load: 0
+    max_rpe: 3
+  - id: congested_schedule
+    when: {metric: games_next_12h, op: gte, value: 2}
+    severity: context
+    evidence: "{games_next_12h} games start within 12 hours"
+    review: {audience: Team coach and guardian, reason: "Agree on playing time and recovery between games before the first tip-off."}
+  - id: congested_and_compromised
+    hold: true
+    when:
+      all:
+        - {metric: games_next_12h, op: gte, value: 2}
+        - any:
+            - {metric: fatigue, op: gte, value: 8}
+            - {metric: sleep_hours, op: lt, value: 6}
+            - {metric: loading_asymmetry_pct, op: gte, value: 15}
+    severity: context
+    evidence: "Multiple games on top of unresolved recovery or movement flags"
+    review: {audience: Athletic trainer, reason: "Participation needs a qualified human decision. Thryve does not clear athletes to play."}

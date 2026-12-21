@@ -1,0 +1,12 @@
+# How the coordinator values a combination of options from every coach. ILLUSTRATIVE.
+# The weights are a starting point for qualified coaches to tune and are not scientifically established.
+# Safety limits are not here; they are hard constraints and are never traded off.
+optimizer:
+  method: exact          # exact: the best combination, proven by search. greedy: one need at a time
+  benefit_first: 10      # benefit of a coach's first choice for a need
+  benefit_decay: 0.8     # each later option that applies today is worth this share of the one before
+  block_session: 1.5     # x benefit for the open training block's own session: the plan the athlete committed to
+  goal: 0.1              # x the priority score of the athlete goal an option trains
+  load: 0.005            # cost per load unit (minutes x effort)
+  uncertainty: 0.01      # extra cost per load unit, scaled by how unsure today's data is
+  confidence: {High: 1.0, Moderate: 0.6, Low: 0.3}

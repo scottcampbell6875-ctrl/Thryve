@@ -1,0 +1,104 @@
+id: player_development
+name: Player Development Coach
+enabled: true
+color: 2
+reads: [shooting_under_fatigue, fatigue, sleep_hours, planned_session, hours_to_next_game, games_next_12h]
+# Every option declares its activity: physical, rest, fueling or seated. Safety rules act on it, not on load
+# or tags, so a warm-up with no training load is still physical activity.
+needs:
+  - id: skill_work
+    title: Basketball skills
+    priority: 40
+    develops: true
+    goals: [Finishing ability, Change of direction]
+    responds_to: [shooting_declines, fatigue_high, fatigue_moderate]
+    options:
+      - id: free_throw_session
+        title: Free-throw accuracy session
+        detail: Sets of ten from the line with the same routine each time. Rest between sets and write down the makes.
+        rationale: Directly trains your free-throw goal, and the routine is what holds up late in a game.
+        for_goals: [Free-throw accuracy]
+        minutes: 40
+        rpe: 3
+        tags: [training]
+        activity: physical
+        requires: [fueled]
+        provides: [session_done]
+        anchor: {at: session}
+      - id: shooting_session
+        title: Shooting accuracy session
+        detail: Game spots at game speed, in short sets. Write down the makes from each spot.
+        rationale: Directly trains your shooting goal at the speed you need it.
+        for_goals: [Shooting accuracy]
+        minutes: 45
+        rpe: 5
+        tags: [training, jump, pressure]
+        activity: physical
+        requires: [fueled]
+        provides: [session_done]
+        anchor: {at: session}
+      - id: full_skills
+        title: Finishing and shooting session
+        detail: Contested finishes off the dribble, then game-speed shooting.
+        rationale: Trains finishing at the speed the tournament will demand.
+        when: {metric: planned_session, op: contains, value: skills}
+        minutes: 45
+        rpe: 6
+        tags: [training, jump, cut, pressure]
+        activity: physical
+        requires: [fueled]
+        start_after: [session_done]   # power work first, while fresh
+        provides: [session_done]
+        anchor: {at: session}
+      - id: trimmed_skills
+        title: Shortened finishing and shooting session
+        detail: Same contested finishes and game-speed shots, with less total volume.
+        rationale: Keeps finishing quality while leaving room for the power session.
+        when: {metric: planned_session, op: contains, value: skills}
+        minutes: 30
+        rpe: 6
+        tags: [training, jump, cut, pressure]
+        activity: physical
+        requires: [fueled]
+        start_after: [session_done]   # power work first, while fresh
+        provides: [session_done]
+        anchor: {at: session}
+      - id: uncontested_skills
+        title: Uncontested finishing footwork
+        detail: Walk-through to medium-pace finishing footwork and spot shooting. No defenders and no score.
+        rationale: Develops touch and footwork without contested load.
+        minutes: 20
+        rpe: 5
+        tags: [training, cut]
+        activity: physical
+        requires: [fueled]
+        start_after: [session_done]   # power work first, while fresh
+        provides: [session_done]
+        anchor: {at: session}
+      - id: form_shooting
+        title: Short stationary form shooting
+        detail: Close-range, feet-set shooting. Stop as soon as form slips.
+        rationale: Keeps shooting rhythm without practicing tired mechanics.
+        minutes: 15
+        rpe: 2
+        tags: [skill_low]
+        activity: physical
+        start_after: [fueled, session_done]
+        provides: [session_done]
+        anchor: {at: session}
+  - id: game_preparation
+    title: Game preparation
+    priority: 50
+    goals: [Tournament preparation]
+    when: {metric: hours_to_next_game, op: lte, value: 30}
+    responds_to: [game_within_30h, game_within_12h, shooting_declines]
+    options:
+      - id: film_walkthrough
+        title: Seated film and play review
+        detail: Review two offensive sets and the shots to look for early in a possession.
+        rationale: Adds preparation with no physical load, and favors good looks when legs are tired.
+        minutes: 25
+        tags: [seated]
+        activity: seated
+        start_after: [fueled, session_done]
+        anchor: {at: session}

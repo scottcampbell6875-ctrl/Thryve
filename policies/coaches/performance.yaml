@@ -1,0 +1,118 @@
+id: performance
+name: Performance Coach
+enabled: true
+color: 1
+reads: [sleep_hours, fatigue, vertical_jump_in, vertical_jump_change_pct, first_step_accel_change_pct, loading_asymmetry_pct,
+        ground_contact_time, lower_body_load, planned_session, hours_to_next_game, games_next_12h]
+# Needs are taken in priority order (lowest number first). Options are listed from most to least
+# preferred; the optimizer uses that order to break ties.
+# Every option declares its activity: physical, rest, fueling or seated. Safety rules act on it, not on load
+# or tags, so a warm-up with no training load is still physical activity.
+needs:
+  - id: game_warmup
+    title: Pre-game warm-up
+    priority: 15
+    goals: [Tournament preparation]
+    when: {metric: games_next_12h, op: gte, value: 1}
+    responds_to: [game_within_12h]
+    options:
+      - id: gradual_warmup
+        title: Gradual pre-game warm-up
+        detail: Easy movement, mobility, then build to game pace with the team. No extra jumps or sprints.
+        rationale: Prepares for play without adding training load.
+        minutes: 20
+        rpe: 3
+        tags: [warmup]
+        activity: physical
+        competition_load: true
+        anchor: {at: game, offset_min: -30}
+  - id: post_game_recovery
+    title: Post-game recovery
+    priority: 16
+    goals: [Tournament preparation]
+    when: {metric: games_next_12h, op: gte, value: 1}
+    responds_to: [congested_schedule, fatigue_high, sleep_short]
+    options:
+      - id: cooldown
+        title: Cool-down and legs off the floor
+        detail: Easy walking and light mobility, then sit down. Tell a coach or athletic trainer about any pain.
+        rationale: Protects the limited recovery time after each game.
+        minutes: 15
+        rpe: 1
+        tags: [recovery]
+        activity: physical
+        competition_load: true
+        anchor: {at: after_game}
+  - id: sleep
+    title: Sleep
+    priority: 20
+    goals: [Recovery]
+    when: {any: [{metric: sleep_hours, op: lt, value: 7}, {metric: fatigue, op: gte, value: 6}, {metric: hours_to_next_game, op: lte, value: 30}]}
+    responds_to: [sleep_short, sleep_reduced, fatigue_high, fatigue_moderate, congested_schedule]
+    options:
+      - id: wind_down
+        title: Screens down, early lights-out
+        detail: Start winding down now and protect as much time in bed as the schedule allows.
+        rationale: Sleep is the largest recovery opportunity left today.
+        minutes: 45
+        tags: [recovery]
+        activity: rest
+        anchor: {at: clock, time: "21:30"}
+  - id: physical_development
+    title: Physical development
+    priority: 30
+    develops: true
+    goals: [First-step explosiveness, Vertical jump, Lateral quickness, Change of direction]
+    responds_to: [jump_drop_large, jump_drop_moderate, first_step_drop_large, first_step_drop_moderate, asymmetry_large,
+                  asymmetry_moderate, ground_contact_increased, heavy_lower_body, fatigue_high, fatigue_moderate, sleep_short]
+    options:
+      - id: planned_power_speed
+        title: Planned plyometrics and speed session
+        detail: Run the existing high-intensity plan with full rest between efforts.
+        rationale: Directly trains the athlete's explosiveness and quickness goals.
+        when: {metric: planned_session, op: contains, value: plyometrics}
+        minutes: 45
+        rpe: 7
+        tags: [training, high_intensity, jump, sprint, cut]
+        activity: physical
+        requires: [fueled]
+        provides: [session_done]
+        gap_after_required_min: 30
+        anchor: {at: session}
+      - id: planned_lateral_block
+        title: Lateral and deceleration session
+        detail: Planned side-to-side starts, stops and direction changes with full rest between efforts.
+        rationale: Directly trains the athlete's lateral quickness and change-of-direction goals.
+        when: {metric: planned_session, op: contains, value: lateral}
+        minutes: 40
+        rpe: 6
+        tags: [training, high_intensity, cut]
+        activity: physical
+        requires: [fueled]
+        provides: [session_done]
+        gap_after_required_min: 30
+        anchor: {at: session}
+      - id: movement_technique
+        title: Submaximal movement technique
+        detail: Controlled acceleration and lateral positions at conversational effort. No maximal jumps.
+        rationale: Keeps building movement skill at a lower cost.
+        minutes: 25
+        rpe: 4
+        tags: [training, cut]
+        activity: physical
+        requires: [fueled]
+        provides: [session_done]
+        gap_after_required_min: 30
+        anchor: {at: session}
+      - id: low_impact_activation
+        title: Low-impact mobility and activation
+        detail: Hips, ankles and trunk, then easy balance work on both sides. No jumping, sprinting or cutting.
+        rationale: Keeps the athlete moving while avoiding impact.
+        minutes: 20
+        rpe: 2
+        tags: [activation]
+        activity: physical
+        provides: [session_done]
+        gap_after_required_min: 30
+        start_after: [fueled]
+        anchor: {at: session}

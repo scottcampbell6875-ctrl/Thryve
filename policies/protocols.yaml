@@ -1,0 +1,49 @@
+# ILLUSTRATIVE ONLY. Error sizes and intervals demonstrate the method and are not validated.
+# error:       a change no larger than this cannot be told apart from normal test variation
+# min_days:    earliest useful re-test after a block starts
+# retest_days: after this a result is too old to plan from
+protocols:
+  - id: vertical_jump
+    title: Vertical jump
+    metric: vertical_jump_in
+    version: vertical-jump-v1
+    unit: in
+    better: higher
+    error: 1.0
+    min_days: 14
+    retest_days: 42
+    tags: [jump]
+    goals: [Vertical jump]
+    how: Same device, shoes and warm-up. Best of three jumps with two minutes of rest.
+  - id: sprint_10yd
+    title: 10-yard sprint
+    metric: sprint_10yd_s
+    version: sprint-10yd-v1
+    unit: s
+    better: lower
+    error: 0.03
+    min_days: 14
+    retest_days: 42
+    tags: [sprint]
+    goals: [First-step explosiveness]
+    how: Same surface, start stance and timing gates. Best of three runs with three minutes of rest.
+  - id: shuttle_5_10_5
+    title: 5-10-5 shuttle
+    metric: shuttle_5_10_5_s
+    version: shuttle-5-10-5-v1
+    unit: s
+    better: lower
+    error: 0.06
+    min_days: 14
+    retest_days: 42
+    tags: [cut, sprint]
+    goals: [Lateral quickness, Change of direction]
+    how: Same surface and starting side. Best of two runs each way with three minutes of rest.
+
+# A test taken under any of these conditions is kept, but not compared with other tests.
+not_comparable_when:
+  - {when: {any: [{metric: sleep_hours, op: missing}, {metric: fatigue, op: missing}]}, reason: "No sleep and fatigue check-in that day"}
+  - {when: {metric: sleep_hours, op: lt, value: 6}, reason: "Only {sleep_hours:g} hours of sleep"}
+  - {when: {metric: fatigue, op: gte, value: 7}, reason: "Fatigue was {fatigue:g}/10"}
+  - {when: {metric: lower_body_load, op: eq, value: heavy}, reason: "Heavy lower-body training the day before"}
+  - {when: {metric: pain_report, op: eq, value: reported}, reason: "Pain was reported"}

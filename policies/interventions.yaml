@@ -1,0 +1,193 @@
+# ILLUSTRATIVE ONLY. Training blocks, response rules and season windows are examples, not validated programs.
+# component / session_option link a block to the daily engine, which can still shorten or remove any session.
+interventions:
+  - id: vertical_power_1
+    title: Vertical power, level 1
+    metric: vertical_jump_in
+    what: Two low-volume plyometric sessions a week, landing quality before height.
+    why: Jump height is below the target, and landing control is a sensible place to start.
+    weeks: 6
+    sessions_per_week: 2
+    component: plyometrics
+    session_option: planned_power_speed
+    high_load: true
+    minutes: 45
+    rpe: 7
+    min_hours_between: 48
+    exercises:
+      - {name: "Snap-down to a stuck landing", dose: "3 x 5, 60 s rest"}
+      - {name: "Drop landing from a 12 in box", dose: "3 x 4, 90 s rest"}
+      - {name: "Countermovement jump onto a box, step down", dose: "3 x 4, 2 min rest"}
+      - {name: "Pogo hops", dose: "2 x 10, 60 s rest"}
+      - {name: "Rear-foot split squat", dose: "3 x 6 each leg, 90 s rest"}
+    stop_when:
+      - {label: Pain of any kind, signal: pain_reported}
+      - {label: A flag from the athletic trainer, needs_human: true}
+      - {label: Readiness is Protect two days in a row, band: protect, days_in_row: 2}
+    progress_to: vertical_power_2
+    modify_to: vertical_power_1
+    variations:   # other approved selections, used when a review asks for a different stimulus
+      - - {name: "Box jump, step down", dose: "4 x 3, 2 min rest"}
+        - {name: "Lateral bound to a stuck landing", dose: "3 x 4 each side, 90 s rest"}
+        - {name: "Medicine-ball scoop toss", dose: "3 x 5, 90 s rest"}
+        - {name: "Ankle-hop series", dose: "2 x 15, 60 s rest"}
+        - {name: "Goblet squat", dose: "3 x 6, 90 s rest"}
+  - id: vertical_power_2
+    title: Vertical power, level 2
+    metric: vertical_jump_in
+    what: Two sessions a week that add approach jumps and short, quick contacts.
+    why: A clear change followed the first level, and the target is not reached yet.
+    weeks: 6
+    sessions_per_week: 2
+    component: plyometrics
+    session_option: planned_power_speed
+    high_load: true
+    minutes: 50
+    rpe: 7
+    min_hours_between: 48
+    exercises:
+      - {name: "Two-step approach jump", dose: "4 x 3, 2 min rest"}
+      - {name: "Depth jump from a 12 in box", dose: "3 x 4, 2 min rest"}
+      - {name: "Mini-hurdle hops, quick contacts", dose: "3 x 4, 90 s rest"}
+      - {name: "Light trap-bar jump", dose: "3 x 4, 2 min rest"}
+      - {name: "Single-leg landing hold", dose: "2 x 4 each leg"}
+    stop_when:
+      - {label: Pain of any kind, signal: pain_reported}
+      - {label: A flag from the athletic trainer, needs_human: true}
+      - {label: Readiness is Protect two days in a row, band: protect, days_in_row: 2}
+    modify_to: vertical_power_1
+  - id: acceleration_1
+    title: First-step acceleration, level 1
+    metric: sprint_10yd_s
+    what: Two short sprint sessions a week from static and rolling starts.
+    why: The first ten yards are slower than the target.
+    weeks: 4
+    sessions_per_week: 2
+    component: plyometrics
+    session_option: planned_power_speed
+    high_load: true
+    minutes: 35
+    rpe: 7
+    min_hours_between: 48
+    exercises:
+      - {name: "Wall drill, march to switch", dose: "3 x 20 s, 60 s rest"}
+      - {name: "Falling start, 10 yd", dose: "6 reps, full walk-back rest"}
+      - {name: "Half-kneeling start, 10 yd", dose: "4 reps, 90 s rest"}
+      - {name: "Light sled push, 10 yd", dose: "4 reps, 2 min rest"}
+    stop_when:
+      - {label: Pain of any kind, signal: pain_reported}
+      - {label: A flag from the athletic trainer, needs_human: true}
+    progress_to: acceleration_2
+    modify_to: acceleration_1
+    variations:
+      - - {name: "A-skip to sprint, 10 yd", dose: "5 reps, full walk-back rest"}
+        - {name: "Push-up start, 10 yd", dose: "4 reps, 90 s rest"}
+        - {name: "Resisted band march", dose: "3 x 20 s, 60 s rest"}
+        - {name: "Partner-chase start, 10 yd", dose: "4 reps, 2 min rest"}
+  - id: acceleration_2
+    title: First-step acceleration, level 2
+    metric: sprint_10yd_s
+    what: Two sessions a week that add reactive starts off a live ball or a partner.
+    why: A clear change followed the first level, and games reward reacting, not just starting.
+    weeks: 4
+    sessions_per_week: 2
+    component: plyometrics
+    session_option: planned_power_speed
+    high_load: true
+    minutes: 35
+    rpe: 7
+    min_hours_between: 48
+    exercises:
+      - {name: "Reactive start to a partner's cue, 10 yd", dose: "6 reps, full rest"}
+      - {name: "Ball-drop sprint", dose: "5 reps, full rest"}
+      - {name: "Closeout to first-step drive", dose: "4 each side, 90 s rest"}
+      - {name: "Flying 10 yd at 90%", dose: "3 reps, 2 min rest"}
+    stop_when:
+      - {label: Pain of any kind, signal: pain_reported}
+      - {label: A flag from the athletic trainer, needs_human: true}
+    modify_to: acceleration_1
+  - id: lateral_1
+    title: Lateral and deceleration control
+    metric: shuttle_5_10_5_s
+    what: Two sessions a week of controlled stops, side-to-side starts and direction changes.
+    why: The shuttle time is slower than the target.
+    weeks: 4
+    sessions_per_week: 2
+    component: lateral
+    session_option: planned_lateral_block
+    high_load: true
+    minutes: 40
+    rpe: 6
+    min_hours_between: 48
+    exercises:
+      - {name: "Lateral bound and stick", dose: "3 x 4 each side, 60 s rest"}
+      - {name: "Defensive slide start, 5 yd", dose: "4 x 3 each way, 60 s rest"}
+      - {name: "Decelerate to a stop from 10 yd", dose: "6 reps, 90 s rest"}
+      - {name: "5-10-5 shuttle at 80%", dose: "4 reps, 2 min rest"}
+    stop_when:
+      - {label: Pain of any kind, signal: pain_reported}
+      - {label: A flag from the athletic trainer, needs_human: true}
+    modify_to: lateral_1_short
+  - id: lateral_1_short
+    title: Lateral control, one session a week
+    metric: shuttle_5_10_5_s
+    what: One focused session a week, so the plan fits around practice and school.
+    why: Too few sessions of the last block were completed to judge it, so this one is easier to keep.
+    weeks: 4
+    sessions_per_week: 1
+    component: lateral
+    session_option: planned_lateral_block
+    high_load: true
+    minutes: 45
+    rpe: 6
+    min_hours_between: 96
+    exercises:
+      - {name: "Lateral bound and stick", dose: "3 x 4 each side, 60 s rest"}
+      - {name: "Decelerate to a stop from 10 yd", dose: "6 reps, 90 s rest"}
+      - {name: "Crossover step to sprint, 5 yd", dose: "4 each side, 90 s rest"}
+      - {name: "5-10-5 shuttle at 80%", dose: "4 reps, 2 min rest"}
+    stop_when:
+      - {label: Pain of any kind, signal: pain_reported}
+      - {label: A flag from the athletic trainer, needs_human: true}
+    progress_to: lateral_1
+    modify_to: lateral_1_short
+
+# Below this share of planned sessions, a result says nothing about the block.
+min_adherence: 0.6
+
+# The first matching row wins.
+# How the next round of the same block changes after its review, by what the result means. Every change stays
+# inside the block's approved bounds; when every requested change is blocked by a bound, the review asks for a
+# qualified coach instead of adapting further. ILLUSTRATIVE.
+adjustments:
+  - {kind: apparent_decline, minutes: -10, rpe: -1, sessions_per_week: -1, min_hours_between: 24,
+     say: "The result went the wrong way, so the next round is lighter, less frequent and better spaced."}
+  - {kind: within_measurement_error, rpe: 1, next_variation: true,
+     say: "No clear change, with sessions done as planned: a different exercise selection and a little more effort."}
+  - {kind: poor_adherence, minutes: -10, sessions_per_week: -1,
+     say: "Too few sessions were done to judge the block: shorter and fewer, so it is easier to keep."}
+  - {kind: insufficient_evidence,
+     say: "There is no fair comparison, so nothing changes. Re-test when rested."}
+  - {kind: modify, minutes: -5, rpe: -1,
+     say: "A more cautious round: a little shorter and easier."}
+
+# Used when a block does not list its own bounds: offsets from the block's own values (low, high).
+default_bounds:
+  minutes: [-15, 10]
+  rpe: [-2, 1]
+  sessions_per_week: [-1, 0]
+  min_hours_between: [0, 48]
+
+adaptation:
+  - {verdict: improved, target_met: true, decision: retire, say: "The target is reached. Stop this block and keep the quality with normal training."}
+  - {verdict: improved, decision: progress, say: "There was a clear change and the target is still ahead. Move to the next level."}
+  - {verdict: no_clear_change, decision: modify, say: "The result is inside normal test variation. Change the plan instead of repeating it."}
+  - {verdict: declined, decision: modify, say: "The result went the wrong way. Reduce or change the work, and look at recovery first."}
+  - {verdict: inconclusive, cause: low_adherence, decision: modify, say: "Too few sessions were completed to judge this block. Make it easier to keep."}
+  - {verdict: inconclusive, decision: continue, say: "There is no fair comparison yet. Re-test when rested before deciding anything."}
+
+season:
+  in_season_ahead_days: 14
+  in_season_behind_days: 3
+  preseason_ahead_days: 42
+  postseason_behind_days: 28

@@ -1,0 +1,28 @@
+# ILLUSTRATIVE ONLY. Which readings a readiness decision rests on.
+#
+# A missing critical group is not a warning about the athlete. It only stops the plan from calling the
+# athlete ready for hard work.
+evidence:
+  groups:
+    # enough: how many of these readings must be current
+    - {id: feeling, label: How you feel, importance: critical, metrics: [sleep_hours, fatigue], enough: 2,
+       ask: "Add today's sleep and fatigue."}
+    - {id: movement, label: How your body is moving, importance: critical, enough: 1,
+       metrics: [vertical_jump_in, first_step_accel_change_pct, loading_asymmetry_pct, ground_contact_time],
+       ask: "Add one movement reading, such as a jump test from this week. A wearable is not needed."}
+    - {id: fueling, label: Food and fluids, importance: important, metrics: [breakfast, hydration], enough: 1,
+       ask: "Log breakfast or fluids."}
+    - {id: recent_load, label: Recent training, importance: important, metrics: [lower_body_load], enough: 1,
+       ask: "Log your last lower-body training."}
+    # Without a schedule the engine cannot know whether a game is coming, which is not the same as knowing none is.
+    - {id: schedule, label: Game schedule, importance: important, metrics: [games], enough: 1,
+       ask: "Connect the team calendar or enter the game schedule."}
+
+  # Used in place of a less careful band while a critical group is missing.
+  unconfirmed:
+    id: unconfirmed
+    label: Unconfirmed
+    summary: "Not enough is known to call today a normal training day, so the work stays moderate until it is."
+    any_of: []
+    max_load: 240
+    max_rpe: 5

@@ -1,0 +1,20 @@
+{
+  "athlete": {
+    "id": "athlete-001",
+    "display_name": "Demo Athlete",
+    "age": 17,
+    "birth_date": "2010-02-14",
+    "timezone": "America/New_York",
+    "sport": "Basketball",
+    "position": "Point guard",
+    "height_in": 74,
+    "weight_lb": 175,
+    "goals": ["First-step explosiveness", "Vertical jump", "Lateral quickness", "Change of direction", "Finishing ability"]
+  },
+  "clock": "2027-07-03T09:00:00-04:00",
+  "events": [
+    {"source": "performance_test", "minutes_ago": 43200, "payload": {"test": "vertical_jump", "inches": 32, "baseline": true}, "device": {"protocol": "vertical-jump-v1", "verified_by": "Test administrator"}},
+    {"source": "schedule", "minutes_ago": 10080, "payload": {"games": ["2027-07-09T10:00:00-04:00", "2027-07-09T17:00:00-04:00", "2027-07-10T12:00:00-04:00", "2027-07-11T11:00:00-04:00"]}},
+    {"source": "training_plan", "minutes_ago": 10080, "payload": {"components": ["plyometrics", "speed", "skills"], "intensity": "high"}}
+  ]
+}

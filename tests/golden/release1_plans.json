@@ -1,0 +1,1782 @@
+{
+ "seed": {
+  "athlete_id": "athlete-001",
+  "version": 1,
+  "as_of": "2027-07-03T09:00:00-04:00",
+  "policy_version": "2027.07-illustrative-1",
+  "coaches": [
+   "Performance Coach",
+   "Player Development Coach",
+   "Nutrition Coach"
+  ],
+  "summary": "Some readiness flags are active, so today's work is reduced.",
+  "assessment": {
+   "band": "modified",
+   "band_label": "Modified",
+   "signals": [
+    {
+     "id": "checkin_missing",
+     "severity": "moderate",
+     "evidence": "No current sleep and fatigue check-in",
+     "owner": null,
+     "private": false
+    }
+   ],
+   "limits": [
+    {
+     "source": "band:modified",
+     "evidence": "Readiness is Modified",
+     "private": false,
+     "block_tags": [],
+     "max_load": 240,
+     "max_rpe": 5
+    }
+   ],
+   "reviews": [],
+   "follow_ups": [
+    "Complete today's check-in so the plan can be updated."
+   ],
+   "max_load": 240,
+   "max_rpe": 5,
+   "blocked_tags": []
+  },
+  "confidence": "Low",
+  "coverage": "0 of 11 expected readings are current",
+  "load_used": 200,
+  "games": [],
+  "actions": [
+   {
+    "id": "fuel_first.pre_session_snack@20270703",
+    "need_id": "fuel_first",
+    "option_id": "pre_session_snack",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Pre-session snack and water",
+    "detail": "A small, familiar carbohydrate snack.",
+    "why_this": "Tops up energy before the session.",
+    "why_now": [
+     "Supports: Fueling"
+    ],
+    "goals": [
+     "Fueling"
+    ],
+    "start": "2027-07-03T09:00:00-04:00",
+    "end": "2027-07-03T09:15:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "physical_development.movement_technique@20270703",
+    "need_id": "physical_development",
+    "option_id": "movement_technique",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Submaximal movement technique",
+    "detail": "Controlled acceleration and lateral positions at conversational effort. No maximal jumps.",
+    "why_this": "Keeps building movement skill at a lower cost.",
+    "why_now": [
+     "Supports: First-step explosiveness, Vertical jump, Lateral quickness, Change of direction"
+    ],
+    "goals": [
+     "First-step explosiveness",
+     "Vertical jump",
+     "Lateral quickness",
+     "Change of direction"
+    ],
+    "start": "2027-07-03T09:45:00-04:00",
+    "end": "2027-07-03T10:10:00-04:00",
+    "load": 100,
+    "rpe": 4,
+    "tags": [
+     "training",
+     "cut"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "skill_work.uncontested_skills@20270703",
+    "need_id": "skill_work",
+    "option_id": "uncontested_skills",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "title": "Uncontested finishing footwork",
+    "detail": "Walk-through to medium-pace finishing footwork and spot shooting. No defenders and no score.",
+    "why_this": "Develops touch and footwork without contested load.",
+    "why_now": [
+     "Supports: Finishing ability, Change of direction"
+    ],
+    "goals": [
+     "Finishing ability",
+     "Change of direction"
+    ],
+    "start": "2027-07-03T10:10:00-04:00",
+    "end": "2027-07-03T10:30:00-04:00",
+    "load": 100,
+    "rpe": 5,
+    "tags": [
+     "training",
+     "cut"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "recovery_meal.balanced_recovery_meal@20270703",
+    "need_id": "recovery_meal",
+    "option_id": "balanced_recovery_meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Recovery meal",
+    "detail": "Carbohydrate, protein and fluids after the last activity of the session.",
+    "why_this": "Supports recovery for the next day.",
+    "why_now": [
+     "Supports: Recovery"
+    ],
+    "goals": [
+     "Recovery"
+    ],
+    "start": "2027-07-03T11:00:00-04:00",
+    "end": "2027-07-03T11:30:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "hydration.maintain_fluids@20270703",
+    "need_id": "hydration",
+    "option_id": "maintain_fluids",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Keep normal hydration habits",
+    "detail": "Drink with meals and around training.",
+    "why_this": "Maintains what is already working.",
+    "why_now": [
+     "Supports: Fueling"
+    ],
+    "goals": [
+     "Fueling"
+    ],
+    "start": null,
+    "end": null,
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   }
+  ],
+  "decisions": [
+   {
+    "need_id": "fuel_first",
+    "title": "Fuel before activity",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "pre_session_snack",
+    "chosen_title": "Pre-session snack and water",
+    "rejected": [
+     {
+      "option_id": "replace_breakfast",
+      "title": "Eat the missed meal first",
+      "reasons": [
+       "Does not apply to current conditions"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "hydration",
+    "title": "Hydration",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "maintain_fluids",
+    "chosen_title": "Keep normal hydration habits",
+    "rejected": [
+     {
+      "option_id": "rebuild_fluids",
+      "title": "Rebuild fluids steadily",
+      "reasons": [
+       "Does not apply to current conditions"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "physical_development",
+    "title": "Physical development",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": "movement_technique",
+    "chosen_title": "Submaximal movement technique",
+    "rejected": [
+     {
+      "option_id": "planned_power_speed",
+      "title": "Planned plyometrics and speed session",
+      "reasons": [
+       "Readiness is Modified: effort is capped at 5/10, this needs 7/10",
+       "Shared training budget: needs 315 units, 240 of 240 remain"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "skill_work",
+    "title": "Basketball skills",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "chosen": "uncontested_skills",
+    "chosen_title": "Uncontested finishing footwork",
+    "rejected": [
+     {
+      "option_id": "full_skills",
+      "title": "Finishing and shooting session",
+      "reasons": [
+       "Readiness is Modified: effort is capped at 5/10, this needs 6/10",
+       "Shared training budget: needs 270 units, 140 of 240 remain"
+      ]
+     },
+     {
+      "option_id": "trimmed_skills",
+      "title": "Shortened finishing and shooting session",
+      "reasons": [
+       "Readiness is Modified: effort is capped at 5/10, this needs 6/10",
+       "Shared training budget: needs 180 units, 140 of 240 remain"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "recovery_meal",
+    "title": "Recovery meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "balanced_recovery_meal",
+    "chosen_title": "Recovery meal",
+    "rejected": [],
+    "notes": []
+   }
+  ],
+  "unassigned": [],
+  "changes": [],
+  "content_hash": "41b7d2d0d26d7e7d8cc703661bb9d7d671fd03d07709f0b89700c4e37cc144b9",
+  "disclaimer": "Simulated data and illustrative rules. Not medical advice, a diagnosis or clearance to play. Decisions about pain, injury or participation belong to qualified people."
+ },
+ "normal_readiness": {
+  "athlete_id": "athlete-001",
+  "version": 2,
+  "as_of": "2027-07-03T10:00:00-04:00",
+  "policy_version": "2027.07-illustrative-1",
+  "coaches": [
+   "Performance Coach",
+   "Player Development Coach",
+   "Nutrition Coach"
+  ],
+  "summary": "No readiness flags are active, so the normal development session fits today.",
+  "assessment": {
+   "band": "ready",
+   "band_label": "Ready",
+   "signals": [],
+   "limits": [
+    {
+     "source": "band:ready",
+     "evidence": "Readiness is Ready",
+     "private": false,
+     "block_tags": [],
+     "max_load": 500,
+     "max_rpe": 8
+    }
+   ],
+   "reviews": [],
+   "follow_ups": [],
+   "max_load": 500,
+   "max_rpe": 8,
+   "blocked_tags": []
+  },
+  "confidence": "High",
+  "coverage": "11 of 11 expected readings are current",
+  "load_used": 495,
+  "games": [],
+  "actions": [
+   {
+    "id": "fuel_first.pre_session_snack@20270703",
+    "need_id": "fuel_first",
+    "option_id": "pre_session_snack",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Pre-session snack and water",
+    "detail": "A small, familiar carbohydrate snack.",
+    "why_this": "Tops up energy before the session.",
+    "why_now": [
+     "Supports: Fueling"
+    ],
+    "goals": [
+     "Fueling"
+    ],
+    "start": "2027-07-03T10:00:00-04:00",
+    "end": "2027-07-03T10:15:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "physical_development.planned_power_speed@20270703",
+    "need_id": "physical_development",
+    "option_id": "planned_power_speed",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Planned plyometrics and speed session",
+    "detail": "Run the existing high-intensity plan with full rest between efforts.",
+    "why_this": "Directly trains the athlete's explosiveness and quickness goals.",
+    "why_now": [
+     "Supports: First-step explosiveness, Vertical jump, Lateral quickness, Change of direction"
+    ],
+    "goals": [
+     "First-step explosiveness",
+     "Vertical jump",
+     "Lateral quickness",
+     "Change of direction"
+    ],
+    "start": "2027-07-03T10:45:00-04:00",
+    "end": "2027-07-03T11:30:00-04:00",
+    "load": 315,
+    "rpe": 7,
+    "tags": [
+     "training",
+     "high_intensity",
+     "jump",
+     "sprint",
+     "cut"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "skill_work.trimmed_skills@20270703",
+    "need_id": "skill_work",
+    "option_id": "trimmed_skills",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "title": "Shortened finishing and shooting session",
+    "detail": "Same contested finishes and game-speed shots, with less total volume.",
+    "why_this": "Keeps finishing quality while leaving room for the power session.",
+    "why_now": [
+     "Supports: Finishing ability, Change of direction"
+    ],
+    "goals": [
+     "Finishing ability",
+     "Change of direction"
+    ],
+    "start": "2027-07-03T11:30:00-04:00",
+    "end": "2027-07-03T12:00:00-04:00",
+    "load": 180,
+    "rpe": 6,
+    "tags": [
+     "training",
+     "jump",
+     "cut",
+     "pressure"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "recovery_meal.balanced_recovery_meal@20270703",
+    "need_id": "recovery_meal",
+    "option_id": "balanced_recovery_meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Recovery meal",
+    "detail": "Carbohydrate, protein and fluids after the last activity of the session.",
+    "why_this": "Supports recovery for the next day.",
+    "why_now": [
+     "Supports: Recovery"
+    ],
+    "goals": [
+     "Recovery"
+    ],
+    "start": "2027-07-03T12:30:00-04:00",
+    "end": "2027-07-03T13:00:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "hydration.maintain_fluids@20270703",
+    "need_id": "hydration",
+    "option_id": "maintain_fluids",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Keep normal hydration habits",
+    "detail": "Drink with meals and around training.",
+    "why_this": "Maintains what is already working.",
+    "why_now": [
+     "Supports: Fueling"
+    ],
+    "goals": [
+     "Fueling"
+    ],
+    "start": null,
+    "end": null,
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   }
+  ],
+  "decisions": [
+   {
+    "need_id": "fuel_first",
+    "title": "Fuel before activity",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "pre_session_snack",
+    "chosen_title": "Pre-session snack and water",
+    "rejected": [
+     {
+      "option_id": "replace_breakfast",
+      "title": "Eat the missed meal first",
+      "reasons": [
+       "Does not apply to current conditions"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "hydration",
+    "title": "Hydration",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "maintain_fluids",
+    "chosen_title": "Keep normal hydration habits",
+    "rejected": [
+     {
+      "option_id": "rebuild_fluids",
+      "title": "Rebuild fluids steadily",
+      "reasons": [
+       "Does not apply to current conditions"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "physical_development",
+    "title": "Physical development",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": "planned_power_speed",
+    "chosen_title": "Planned plyometrics and speed session",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "skill_work",
+    "title": "Basketball skills",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "chosen": "trimmed_skills",
+    "chosen_title": "Shortened finishing and shooting session",
+    "rejected": [
+     {
+      "option_id": "full_skills",
+      "title": "Finishing and shooting session",
+      "reasons": [
+       "Shared training budget: needs 270 units, 185 of 500 remain"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "recovery_meal",
+    "title": "Recovery meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "balanced_recovery_meal",
+    "chosen_title": "Recovery meal",
+    "rejected": [],
+    "notes": []
+   }
+  ],
+  "unassigned": [],
+  "changes": [
+   {
+    "kind": "replaced",
+    "need_id": "physical_development",
+    "coach_name": "Performance Coach",
+    "before": "Submaximal movement technique",
+    "after": "Planned plyometrics and speed session",
+    "because": [
+     "No longer limiting: Readiness is Modified: effort is capped at 5/10, this needs 7/10",
+     "No longer limiting: Shared training budget: needs 315 units, 240 of 240 remain"
+    ]
+   },
+   {
+    "kind": "replaced",
+    "need_id": "skill_work",
+    "coach_name": "Player Development Coach",
+    "before": "Uncontested finishing footwork",
+    "after": "Shortened finishing and shooting session",
+    "because": [
+     "No longer limiting: Readiness is Modified: effort is capped at 5/10, this needs 6/10",
+     "No longer limiting: Shared training budget: needs 180 units, 140 of 240 remain"
+    ]
+   },
+   {
+    "kind": "moved",
+    "need_id": "recovery_meal",
+    "coach_name": "Nutrition Coach",
+    "before": "Recovery meal",
+    "after": "Recovery meal",
+    "because": [
+     "Moved from 11:00 am to 12:30 pm to fit around the rest of the day"
+    ]
+   }
+  ],
+  "content_hash": "3710bff81b95308641ab11bc9a0cb63343c689c90bc1b5227d12e73b40bd7621",
+  "disclaimer": "Simulated data and illustrative rules. Not medical advice, a diagnosis or clearance to play. Decisions about pain, injury or participation belong to qualified people."
+ },
+ "changing_conditions": {
+  "athlete_id": "athlete-001",
+  "version": 2,
+  "as_of": "2027-07-08T10:00:00-04:00",
+  "policy_version": "2027.07-illustrative-1",
+  "coaches": [
+   "Performance Coach",
+   "Player Development Coach",
+   "Nutrition Coach"
+  ],
+  "summary": "Several readiness flags are active, so today protects recovery.",
+  "assessment": {
+   "band": "protect",
+   "band_label": "Protect",
+   "signals": [
+    {
+     "id": "fatigue_high",
+     "severity": "high",
+     "evidence": "Fatigue is rated 8/10",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "sleep_short",
+     "severity": "high",
+     "evidence": "Only 5 hours of sleep",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "jump_drop_large",
+     "severity": "high",
+     "evidence": "Vertical jump is -12.5% vs. baseline",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "first_step_drop_large",
+     "severity": "high",
+     "evidence": "First-step acceleration is -12% vs. baseline",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "asymmetry_large",
+     "severity": "high",
+     "evidence": "Left/right loading asymmetry is 18%",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "ground_contact_increased",
+     "severity": "moderate",
+     "evidence": "Ground contact time is increased",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "heavy_lower_body",
+     "severity": "moderate",
+     "evidence": "Heavy lower-body training within the last 36 hours",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "shooting_declines",
+     "severity": "low",
+     "evidence": "Shooting accuracy declines when fatigued",
+     "owner": "player_development",
+     "private": false
+    },
+    {
+     "id": "breakfast_skipped",
+     "severity": "moderate",
+     "evidence": "Breakfast was skipped",
+     "owner": "nutrition",
+     "private": false
+    },
+    {
+     "id": "hydration_limited",
+     "severity": "moderate",
+     "evidence": "Hydration has been limited",
+     "owner": "nutrition",
+     "private": false
+    },
+    {
+     "id": "stress_elevated",
+     "severity": "low",
+     "evidence": "Stress about college recruiters is elevated",
+     "owner": "mental",
+     "private": true
+    },
+    {
+     "id": "game_within_30h",
+     "severity": "context",
+     "evidence": "Next game is in 24 hours",
+     "owner": null,
+     "private": false
+    }
+   ],
+   "limits": [
+    {
+     "source": "band:protect",
+     "evidence": "Readiness is Protect",
+     "private": false,
+     "block_tags": [],
+     "max_load": 120,
+     "max_rpe": 3
+    },
+    {
+     "source": "fatigue_high",
+     "evidence": "Fatigue is rated 8/10",
+     "private": false,
+     "block_tags": [
+      "high_intensity"
+     ],
+     "max_load": null,
+     "max_rpe": null
+    },
+    {
+     "source": "sleep_short",
+     "evidence": "Only 5 hours of sleep",
+     "private": false,
+     "block_tags": [
+      "high_intensity"
+     ],
+     "max_load": null,
+     "max_rpe": null
+    },
+    {
+     "source": "jump_drop_large",
+     "evidence": "Vertical jump is -12.5% vs. baseline",
+     "private": false,
+     "block_tags": [
+      "jump",
+      "sprint"
+     ],
+     "max_load": null,
+     "max_rpe": null
+    },
+    {
+     "source": "first_step_drop_large",
+     "evidence": "First-step acceleration is -12% vs. baseline",
+     "private": false,
+     "block_tags": [
+      "sprint",
+      "cut"
+     ],
+     "max_load": null,
+     "max_rpe": null
+    },
+    {
+     "source": "asymmetry_large",
+     "evidence": "Left/right loading asymmetry is 18%",
+     "private": false,
+     "block_tags": [
+      "jump",
+      "sprint",
+      "cut",
+      "high_intensity"
+     ],
+     "max_load": null,
+     "max_rpe": null
+    },
+    {
+     "source": "heavy_lower_body",
+     "evidence": "Heavy lower-body training within the last 36 hours",
+     "private": false,
+     "block_tags": [
+      "jump"
+     ],
+     "max_load": null,
+     "max_rpe": null
+    },
+    {
+     "source": "stress_elevated",
+     "evidence": "Stress about college recruiters is elevated",
+     "private": true,
+     "block_tags": [
+      "pressure"
+     ],
+     "max_load": null,
+     "max_rpe": null
+    },
+    {
+     "source": "game_within_30h",
+     "evidence": "Next game is in 24 hours",
+     "private": false,
+     "block_tags": [
+      "high_intensity"
+     ],
+     "max_load": 150,
+     "max_rpe": 5
+    }
+   ],
+   "reviews": [
+    {
+     "audience": "Athletic trainer",
+     "reason": "Look at the loading asymmetry before any high-impact work. This reading is not a diagnosis.",
+     "evidence": "Left/right loading asymmetry is 18%"
+    }
+   ],
+   "follow_ups": [
+    "Repeat the vertical jump test under the same protocol after the tournament and two recovery days.",
+    "Re-run the first-step camera assessment when recovered, before progressing speed work."
+   ],
+   "max_load": 120,
+   "max_rpe": 3,
+   "blocked_tags": [
+    "cut",
+    "high_intensity",
+    "jump",
+    "pressure",
+    "sprint"
+   ]
+  },
+  "confidence": "High",
+  "coverage": "11 of 11 expected readings are current",
+  "load_used": 70,
+  "games": [],
+  "actions": [
+   {
+    "id": "fuel_first.replace_breakfast@20270708",
+    "need_id": "fuel_first",
+    "option_id": "replace_breakfast",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Eat the missed meal first",
+    "detail": "A familiar meal with carbohydrate and some protein, plus water. Nothing new today.",
+    "why_this": "Activity waits until the missed meal is replaced.",
+    "why_now": [
+     "Breakfast was skipped"
+    ],
+    "goals": [
+     "Fueling"
+    ],
+    "start": "2027-07-08T10:00:00-04:00",
+    "end": "2027-07-08T10:30:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "physical_development.low_impact_activation@20270708",
+    "need_id": "physical_development",
+    "option_id": "low_impact_activation",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Low-impact mobility and activation",
+    "detail": "Hips, ankles and trunk, then easy balance work on both sides. No jumping, sprinting or cutting.",
+    "why_this": "Keeps the athlete moving while avoiding impact.",
+    "why_now": [
+     "Fatigue is rated 8/10",
+     "Only 5 hours of sleep",
+     "Vertical jump is -12.5% vs. baseline",
+     "First-step acceleration is -12% vs. baseline",
+     "Left/right loading asymmetry is 18%",
+     "Ground contact time is increased",
+     "Heavy lower-body training within the last 36 hours"
+    ],
+    "goals": [
+     "First-step explosiveness",
+     "Vertical jump",
+     "Lateral quickness",
+     "Change of direction"
+    ],
+    "start": "2027-07-08T11:00:00-04:00",
+    "end": "2027-07-08T11:20:00-04:00",
+    "load": 40,
+    "rpe": 2,
+    "tags": [
+     "activation"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "skill_work.form_shooting@20270708",
+    "need_id": "skill_work",
+    "option_id": "form_shooting",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "title": "Short stationary form shooting",
+    "detail": "Close-range, feet-set shooting. Stop as soon as form slips.",
+    "why_this": "Keeps shooting rhythm without practicing tired mechanics.",
+    "why_now": [
+     "Fatigue is rated 8/10",
+     "Shooting accuracy declines when fatigued"
+    ],
+    "goals": [
+     "Finishing ability",
+     "Change of direction"
+    ],
+    "start": "2027-07-08T11:20:00-04:00",
+    "end": "2027-07-08T11:35:00-04:00",
+    "load": 30,
+    "rpe": 2,
+    "tags": [
+     "skill_low"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "game_preparation.film_walkthrough@20270708",
+    "need_id": "game_preparation",
+    "option_id": "film_walkthrough",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "title": "Seated film and play review",
+    "detail": "Review two offensive sets and the shots to look for early in a possession.",
+    "why_this": "Adds preparation with no physical load, and favors good looks when legs are tired.",
+    "why_now": [
+     "Shooting accuracy declines when fatigued",
+     "Next game is in 24 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-08T11:35:00-04:00",
+    "end": "2027-07-08T12:00:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "seated"
+    ],
+    "activity": "seated"
+   },
+   {
+    "id": "recovery_meal.balanced_recovery_meal@20270708",
+    "need_id": "recovery_meal",
+    "option_id": "balanced_recovery_meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Recovery meal",
+    "detail": "Carbohydrate, protein and fluids after the last activity of the session.",
+    "why_this": "Supports recovery for the next day.",
+    "why_now": [
+     "Breakfast was skipped",
+     "Hydration has been limited"
+    ],
+    "goals": [
+     "Recovery"
+    ],
+    "start": "2027-07-08T12:05:00-04:00",
+    "end": "2027-07-08T12:35:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "sleep.wind_down@20270708",
+    "need_id": "sleep",
+    "option_id": "wind_down",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Screens down, early lights-out",
+    "detail": "Start winding down now and protect as much time in bed as the schedule allows.",
+    "why_this": "Sleep is the largest recovery opportunity left today.",
+    "why_now": [
+     "Fatigue is rated 8/10",
+     "Only 5 hours of sleep"
+    ],
+    "goals": [
+     "Recovery"
+    ],
+    "start": "2027-07-08T21:30:00-04:00",
+    "end": "2027-07-08T22:15:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "recovery"
+    ],
+    "activity": "rest"
+   },
+   {
+    "id": "hydration.rebuild_fluids@20270708",
+    "need_id": "hydration",
+    "option_id": "rebuild_fluids",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Rebuild fluids steadily",
+    "detail": "Keep a bottle nearby and sip regularly, with meals and between activities. Avoid catching up all at once.",
+    "why_this": "Hydration has been limited and needs to recover before competition.",
+    "why_now": [
+     "Hydration has been limited"
+    ],
+    "goals": [
+     "Fueling"
+    ],
+    "start": null,
+    "end": null,
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   }
+  ],
+  "decisions": [
+   {
+    "need_id": "fuel_first",
+    "title": "Fuel before activity",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "replace_breakfast",
+    "chosen_title": "Eat the missed meal first",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "hydration",
+    "title": "Hydration",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "rebuild_fluids",
+    "chosen_title": "Rebuild fluids steadily",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "sleep",
+    "title": "Sleep",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": "wind_down",
+    "chosen_title": "Screens down, early lights-out",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "physical_development",
+    "title": "Physical development",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": "low_impact_activation",
+    "chosen_title": "Low-impact mobility and activation",
+    "rejected": [
+     {
+      "option_id": "planned_power_speed",
+      "title": "Planned plyometrics and speed session",
+      "reasons": [
+       "Paused by the training block's stop rule: A flag from the athletic trainer",
+       "Fatigue is rated 8/10: no high-intensity work",
+       "Only 5 hours of sleep: no high-intensity work",
+       "Vertical jump is -12.5% vs. baseline: no jumping or sprinting",
+       "First-step acceleration is -12% vs. baseline: no sprinting or cutting",
+       "Left/right loading asymmetry is 18%: no jumping, sprinting, cutting or high-intensity work",
+       "Heavy lower-body training within the last 36 hours: no jumping",
+       "Next game is in 24 hours: no high-intensity work",
+       "Readiness is Protect: effort is capped at 3/10, this needs 7/10",
+       "Shared training budget: needs 315 units, 120 of 120 remain"
+      ]
+     },
+     {
+      "option_id": "movement_technique",
+      "title": "Submaximal movement technique",
+      "reasons": [
+       "First-step acceleration is -12% vs. baseline: no cutting",
+       "Left/right loading asymmetry is 18%: no cutting",
+       "Readiness is Protect: effort is capped at 3/10, this needs 4/10"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "skill_work",
+    "title": "Basketball skills",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "chosen": "form_shooting",
+    "chosen_title": "Short stationary form shooting",
+    "rejected": [
+     {
+      "option_id": "full_skills",
+      "title": "Finishing and shooting session",
+      "reasons": [
+       "Vertical jump is -12.5% vs. baseline: no jumping",
+       "First-step acceleration is -12% vs. baseline: no cutting",
+       "Left/right loading asymmetry is 18%: no jumping or cutting",
+       "Heavy lower-body training within the last 36 hours: no jumping",
+       "Private wellbeing signal: no pressure drills",
+       "Readiness is Protect: effort is capped at 3/10, this needs 6/10",
+       "Shared training budget: needs 270 units, 80 of 120 remain"
+      ]
+     },
+     {
+      "option_id": "trimmed_skills",
+      "title": "Shortened finishing and shooting session",
+      "reasons": [
+       "Vertical jump is -12.5% vs. baseline: no jumping",
+       "First-step acceleration is -12% vs. baseline: no cutting",
+       "Left/right loading asymmetry is 18%: no jumping or cutting",
+       "Heavy lower-body training within the last 36 hours: no jumping",
+       "Private wellbeing signal: no pressure drills",
+       "Readiness is Protect: effort is capped at 3/10, this needs 6/10",
+       "Shared training budget: needs 180 units, 80 of 120 remain"
+      ]
+     },
+     {
+      "option_id": "uncontested_skills",
+      "title": "Uncontested finishing footwork",
+      "reasons": [
+       "First-step acceleration is -12% vs. baseline: no cutting",
+       "Left/right loading asymmetry is 18%: no cutting",
+       "Readiness is Protect: effort is capped at 3/10, this needs 5/10",
+       "Shared training budget: needs 100 units, 80 of 120 remain"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "recovery_meal",
+    "title": "Recovery meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "balanced_recovery_meal",
+    "chosen_title": "Recovery meal",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "game_preparation",
+    "title": "Game preparation",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "chosen": "film_walkthrough",
+    "chosen_title": "Seated film and play review",
+    "rejected": [],
+    "notes": []
+   }
+  ],
+  "unassigned": [
+   "Stress about college recruiters is elevated. Mental Performance Coach is not active."
+  ],
+  "changes": [
+   {
+    "kind": "replaced",
+    "need_id": "fuel_first",
+    "coach_name": "Nutrition Coach",
+    "before": "Pre-session snack and water",
+    "after": "Eat the missed meal first",
+    "because": [
+     "Breakfast was skipped"
+    ]
+   },
+   {
+    "kind": "replaced",
+    "need_id": "physical_development",
+    "coach_name": "Performance Coach",
+    "before": "Submaximal movement technique",
+    "after": "Low-impact mobility and activation",
+    "because": [
+     "First-step acceleration is -12% vs. baseline: no cutting",
+     "Left/right loading asymmetry is 18%: no cutting",
+     "Readiness is Protect: effort is capped at 3/10, this needs 4/10"
+    ]
+   },
+   {
+    "kind": "replaced",
+    "need_id": "skill_work",
+    "coach_name": "Player Development Coach",
+    "before": "Uncontested finishing footwork",
+    "after": "Short stationary form shooting",
+    "because": [
+     "First-step acceleration is -12% vs. baseline: no cutting",
+     "Left/right loading asymmetry is 18%: no cutting",
+     "Readiness is Protect: effort is capped at 3/10, this needs 5/10",
+     "Shared training budget: needs 100 units, 80 of 120 remain"
+    ]
+   },
+   {
+    "kind": "added",
+    "need_id": "game_preparation",
+    "coach_name": "Player Development Coach",
+    "before": null,
+    "after": "Seated film and play review",
+    "because": [
+     "Shooting accuracy declines when fatigued",
+     "Next game is in 24 hours"
+    ]
+   },
+   {
+    "kind": "added",
+    "need_id": "sleep",
+    "coach_name": "Performance Coach",
+    "before": null,
+    "after": "Screens down, early lights-out",
+    "because": [
+     "Fatigue is rated 8/10",
+     "Only 5 hours of sleep"
+    ]
+   },
+   {
+    "kind": "replaced",
+    "need_id": "hydration",
+    "coach_name": "Nutrition Coach",
+    "before": "Keep normal hydration habits",
+    "after": "Rebuild fluids steadily",
+    "because": [
+     "Hydration has been limited"
+    ]
+   }
+  ],
+  "content_hash": "5decf1939a0d6e5a588fdf38093e12841ffc6c1dc1c30f08b42801c7143a20b2",
+  "disclaimer": "Simulated data and illustrative rules. Not medical advice, a diagnosis or clearance to play. Decisions about pain, injury or participation belong to qualified people."
+ },
+ "schedule_change": {
+  "athlete_id": "athlete-001",
+  "version": 2,
+  "as_of": "2027-07-03T11:00:00-04:00",
+  "policy_version": "2027.07-illustrative-1",
+  "coaches": [
+   "Performance Coach",
+   "Player Development Coach",
+   "Nutrition Coach"
+  ],
+  "summary": "Some readiness flags are active, so today's work is reduced. Training is off the schedule because a game is close.",
+  "assessment": {
+   "band": "modified",
+   "band_label": "Modified",
+   "signals": [
+    {
+     "id": "checkin_missing",
+     "severity": "moderate",
+     "evidence": "No current sleep and fatigue check-in",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "game_within_30h",
+     "severity": "context",
+     "evidence": "Next game is in 3.5 hours",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "game_within_12h",
+     "severity": "context",
+     "evidence": "A game starts within 12 hours",
+     "owner": null,
+     "private": false
+    },
+    {
+     "id": "congested_schedule",
+     "severity": "context",
+     "evidence": "2 games start within 12 hours",
+     "owner": null,
+     "private": false
+    }
+   ],
+   "limits": [
+    {
+     "source": "band:modified",
+     "evidence": "Readiness is Modified",
+     "private": false,
+     "block_tags": [],
+     "max_load": 240,
+     "max_rpe": 5
+    },
+    {
+     "source": "game_within_30h",
+     "evidence": "Next game is in 3.5 hours",
+     "private": false,
+     "block_tags": [
+      "high_intensity"
+     ],
+     "max_load": 150,
+     "max_rpe": 5
+    },
+    {
+     "source": "game_within_12h",
+     "evidence": "A game starts within 12 hours",
+     "private": false,
+     "block_tags": [
+      "training",
+      "activation",
+      "skill_low"
+     ],
+     "max_load": 0,
+     "max_rpe": 3
+    }
+   ],
+   "reviews": [
+    {
+     "audience": "Team coach and guardian",
+     "reason": "Agree on playing time and recovery between games before the first tip-off.",
+     "evidence": "2 games start within 12 hours"
+    }
+   ],
+   "follow_ups": [
+    "Complete today's check-in so the plan can be updated."
+   ],
+   "max_load": 0,
+   "max_rpe": 3,
+   "blocked_tags": [
+    "activation",
+    "high_intensity",
+    "skill_low",
+    "training"
+   ]
+  },
+  "confidence": "Low",
+  "coverage": "0 of 11 expected readings are current",
+  "load_used": 0,
+  "games": [
+   "2027-07-03T14:30:00-04:00",
+   "2027-07-03T19:00:00-04:00"
+  ],
+  "actions": [
+   {
+    "id": "game_preparation.film_walkthrough@20270703",
+    "need_id": "game_preparation",
+    "option_id": "film_walkthrough",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "title": "Seated film and play review",
+    "detail": "Review two offensive sets and the shots to look for early in a possession.",
+    "why_this": "Adds preparation with no physical load, and favors good looks when legs are tired.",
+    "why_now": [
+     "Next game is in 3.5 hours",
+     "A game starts within 12 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-03T11:00:00-04:00",
+    "end": "2027-07-03T11:25:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "seated"
+    ],
+    "activity": "seated"
+   },
+   {
+    "id": "game_fueling.pre_game_meal@20270703T1430",
+    "need_id": "game_fueling",
+    "option_id": "pre_game_meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Pre-game carbohydrate top-up",
+    "detail": "Familiar, easy-to-digest food and fluids. Keep it light if the last meal was recent.",
+    "why_this": "Restores energy ahead of each game.",
+    "why_now": [
+     "A game starts within 12 hours",
+     "2 games start within 12 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-03T12:30:00-04:00",
+    "end": "2027-07-03T13:00:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "game_warmup.gradual_warmup@20270703T1430",
+    "need_id": "game_warmup",
+    "option_id": "gradual_warmup",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Gradual pre-game warm-up",
+    "detail": "Easy movement, mobility, then build to game pace with the team. No extra jumps or sprints.",
+    "why_this": "Prepares for play without adding training load.",
+    "why_now": [
+     "A game starts within 12 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-03T14:00:00-04:00",
+    "end": "2027-07-03T14:20:00-04:00",
+    "load": 0,
+    "rpe": 3,
+    "tags": [
+     "warmup"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "post_game_recovery.cooldown@20270703T1430",
+    "need_id": "post_game_recovery",
+    "option_id": "cooldown",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Cool-down and legs off the floor",
+    "detail": "Easy walking and light mobility, then sit down. Tell a coach or athletic trainer about any pain.",
+    "why_this": "Protects the limited recovery time after each game.",
+    "why_now": [
+     "2 games start within 12 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-03T16:00:00-04:00",
+    "end": "2027-07-03T16:15:00-04:00",
+    "load": 0,
+    "rpe": 1,
+    "tags": [
+     "recovery"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "game_fueling.pre_game_meal@20270703T1900",
+    "need_id": "game_fueling",
+    "option_id": "pre_game_meal",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Pre-game carbohydrate top-up",
+    "detail": "Familiar, easy-to-digest food and fluids. Keep it light if the last meal was recent.",
+    "why_this": "Restores energy ahead of each game.",
+    "why_now": [
+     "A game starts within 12 hours",
+     "2 games start within 12 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-03T17:00:00-04:00",
+    "end": "2027-07-03T17:30:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   },
+   {
+    "id": "game_warmup.gradual_warmup@20270703T1900",
+    "need_id": "game_warmup",
+    "option_id": "gradual_warmup",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Gradual pre-game warm-up",
+    "detail": "Easy movement, mobility, then build to game pace with the team. No extra jumps or sprints.",
+    "why_this": "Prepares for play without adding training load.",
+    "why_now": [
+     "A game starts within 12 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-03T18:30:00-04:00",
+    "end": "2027-07-03T18:50:00-04:00",
+    "load": 0,
+    "rpe": 3,
+    "tags": [
+     "warmup"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "post_game_recovery.cooldown@20270703T1900",
+    "need_id": "post_game_recovery",
+    "option_id": "cooldown",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Cool-down and legs off the floor",
+    "detail": "Easy walking and light mobility, then sit down. Tell a coach or athletic trainer about any pain.",
+    "why_this": "Protects the limited recovery time after each game.",
+    "why_now": [
+     "2 games start within 12 hours"
+    ],
+    "goals": [
+     "Tournament preparation"
+    ],
+    "start": "2027-07-03T20:30:00-04:00",
+    "end": "2027-07-03T20:45:00-04:00",
+    "load": 0,
+    "rpe": 1,
+    "tags": [
+     "recovery"
+    ],
+    "activity": "physical"
+   },
+   {
+    "id": "sleep.wind_down@20270703",
+    "need_id": "sleep",
+    "option_id": "wind_down",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "title": "Screens down, early lights-out",
+    "detail": "Start winding down now and protect as much time in bed as the schedule allows.",
+    "why_this": "Sleep is the largest recovery opportunity left today.",
+    "why_now": [
+     "2 games start within 12 hours"
+    ],
+    "goals": [
+     "Recovery"
+    ],
+    "start": "2027-07-03T21:30:00-04:00",
+    "end": "2027-07-03T22:15:00-04:00",
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "recovery"
+    ],
+    "activity": "rest"
+   },
+   {
+    "id": "hydration.maintain_fluids@20270703",
+    "need_id": "hydration",
+    "option_id": "maintain_fluids",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "title": "Keep normal hydration habits",
+    "detail": "Drink with meals and around training.",
+    "why_this": "Maintains what is already working.",
+    "why_now": [
+     "Supports: Fueling"
+    ],
+    "goals": [
+     "Fueling"
+    ],
+    "start": null,
+    "end": null,
+    "load": 0,
+    "rpe": 0,
+    "tags": [
+     "fueling"
+    ],
+    "activity": "fueling"
+   }
+  ],
+  "decisions": [
+   {
+    "need_id": "fuel_first",
+    "title": "Fuel before activity",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": null,
+    "chosen_title": null,
+    "rejected": [
+     {
+      "option_id": "replace_breakfast",
+      "title": "Eat the missed meal first",
+      "reasons": [
+       "Does not apply to current conditions"
+      ]
+     },
+     {
+      "option_id": "pre_session_snack",
+      "title": "Pre-session snack and water",
+      "reasons": [
+       "Does not apply to current conditions"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "hydration",
+    "title": "Hydration",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "maintain_fluids",
+    "chosen_title": "Keep normal hydration habits",
+    "rejected": [
+     {
+      "option_id": "rebuild_fluids",
+      "title": "Rebuild fluids steadily",
+      "reasons": [
+       "Does not apply to current conditions"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "game_fueling",
+    "title": "Pre-game fueling",
+    "coach_id": "nutrition",
+    "coach_name": "Nutrition Coach",
+    "chosen": "pre_game_meal",
+    "chosen_title": "Pre-game carbohydrate top-up",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "game_warmup",
+    "title": "Pre-game warm-up",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": "gradual_warmup",
+    "chosen_title": "Gradual pre-game warm-up",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "post_game_recovery",
+    "title": "Post-game recovery",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": "cooldown",
+    "chosen_title": "Cool-down and legs off the floor",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "sleep",
+    "title": "Sleep",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": "wind_down",
+    "chosen_title": "Screens down, early lights-out",
+    "rejected": [],
+    "notes": []
+   },
+   {
+    "need_id": "physical_development",
+    "title": "Physical development",
+    "coach_id": "performance",
+    "coach_name": "Performance Coach",
+    "chosen": null,
+    "chosen_title": null,
+    "rejected": [
+     {
+      "option_id": "planned_power_speed",
+      "title": "Planned plyometrics and speed session",
+      "reasons": [
+       "Paused by the training block's stop rule: A flag from the athletic trainer",
+       "Next game is in 3.5 hours: no high-intensity work",
+       "A game starts within 12 hours: no training",
+       "A game starts within 12 hours: effort is capped at 3/10, this needs 7/10",
+       "Shared training budget: no training load is allowed today",
+       "Must come after an action that leaves the athlete fueled, and none is planned"
+      ]
+     },
+     {
+      "option_id": "movement_technique",
+      "title": "Submaximal movement technique",
+      "reasons": [
+       "A game starts within 12 hours: no training",
+       "A game starts within 12 hours: effort is capped at 3/10, this needs 4/10",
+       "Shared training budget: no training load is allowed today",
+       "Must come after an action that leaves the athlete fueled, and none is planned"
+      ]
+     },
+     {
+      "option_id": "low_impact_activation",
+      "title": "Low-impact mobility and activation",
+      "reasons": [
+       "A game starts within 12 hours: no extra activation work",
+       "Shared training budget: no training load is allowed today"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "skill_work",
+    "title": "Basketball skills",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "chosen": null,
+    "chosen_title": null,
+    "rejected": [
+     {
+      "option_id": "full_skills",
+      "title": "Finishing and shooting session",
+      "reasons": [
+       "A game starts within 12 hours: no training",
+       "A game starts within 12 hours: effort is capped at 3/10, this needs 6/10",
+       "Shared training budget: no training load is allowed today",
+       "Must come after an action that leaves the athlete fueled, and none is planned"
+      ]
+     },
+     {
+      "option_id": "trimmed_skills",
+      "title": "Shortened finishing and shooting session",
+      "reasons": [
+       "A game starts within 12 hours: no training",
+       "A game starts within 12 hours: effort is capped at 3/10, this needs 6/10",
+       "Shared training budget: no training load is allowed today",
+       "Must come after an action that leaves the athlete fueled, and none is planned"
+      ]
+     },
+     {
+      "option_id": "uncontested_skills",
+      "title": "Uncontested finishing footwork",
+      "reasons": [
+       "A game starts within 12 hours: no training",
+       "A game starts within 12 hours: effort is capped at 3/10, this needs 5/10",
+       "Shared training budget: no training load is allowed today",
+       "Must come after an action that leaves the athlete fueled, and none is planned"
+      ]
+     },
+     {
+      "option_id": "form_shooting",
+      "title": "Short stationary form shooting",
+      "reasons": [
+       "A game starts within 12 hours: no extra skill work",
+       "Shared training budget: no training load is allowed today"
+      ]
+     }
+    ],
+    "notes": []
+   },
+   {
+    "need_id": "game_preparation",
+    "title": "Game preparation",
+    "coach_id": "player_development",
+    "coach_name": "Player Development Coach",
+    "chosen": "film_walkthrough",
+    "chosen_title": "Seated film and play review",
+    "rejected": [],
+    "notes": []
+   }
+  ],
+  "unassigned": [],
+  "changes": [
+   {
+    "kind": "added",
+    "need_id": "game_preparation",
+    "coach_name": "Player Development Coach",
+    "before": null,
+    "after": "Seated film and play review",
+    "because": [
+     "Next game is in 3.5 hours",
+     "A game starts within 12 hours"
+    ]
+   },
+   {
+    "kind": "added",
+    "need_id": "game_fueling",
+    "coach_name": "Nutrition Coach",
+    "before": null,
+    "after": "Pre-game carbohydrate top-up ×2",
+    "because": [
+     "A game starts within 12 hours",
+     "2 games start within 12 hours"
+    ]
+   },
+   {
+    "kind": "added",
+    "need_id": "game_warmup",
+    "coach_name": "Performance Coach",
+    "before": null,
+    "after": "Gradual pre-game warm-up ×2",
+    "because": [
+     "A game starts within 12 hours"
+    ]
+   },
+   {
+    "kind": "added",
+    "need_id": "post_game_recovery",
+    "coach_name": "Performance Coach",
+    "before": null,
+    "after": "Cool-down and legs off the floor ×2",
+    "because": [
+     "2 games start within 12 hours"
+    ]
+   },
+   {
+    "kind": "added",
+    "need_id": "sleep",
+    "coach_name": "Performance Coach",
+    "before": null,
+    "after": "Screens down, early lights-out",
+    "because": [
+     "2 games start within 12 hours"
+    ]
+   },
+   {
+    "kind": "removed",
+    "need_id": "fuel_first",
+    "coach_name": "Nutrition Coach",
+    "before": "Pre-session snack and water",
+    "after": null,
+    "because": [
+     "Not needed under current conditions"
+    ]
+   },
+   {
+    "kind": "removed",
+    "need_id": "physical_development",
+    "coach_name": "Performance Coach",
+    "before": "Submaximal movement technique",
+    "after": null,
+    "because": [
+     "A game starts within 12 hours: no training",
+     "A game starts within 12 hours: effort is capped at 3/10, this needs 4/10",
+     "Shared training budget: no training load is allowed today",
+     "Must come after an action that leaves the athlete fueled, and none is planned"
+    ]
+   },
+   {
+    "kind": "removed",
+    "need_id": "skill_work",
+    "coach_name": "Player Development Coach",
+    "before": "Uncontested finishing footwork",
+    "after": null,
+    "because": [
+     "A game starts within 12 hours: no training",
+     "A game starts within 12 hours: effort is capped at 3/10, this needs 5/10",
+     "Shared training budget: no training load is allowed today",
+     "Must come after an action that leaves the athlete fueled, and none is planned"
+    ]
+   },
+   {
+    "kind": "removed",
+    "need_id": "recovery_meal",
+    "coach_name": "Nutrition Coach",
+    "before": "Recovery meal",
+    "after": null,
+    "because": [
+     "Not needed under current conditions"
+    ]
+   }
+  ],
+  "content_hash": "76db1cf10a2422eb75eec9e64d03758579fb8ea12ce83407463719af47331a06",
+  "disclaimer": "Simulated data and illustrative rules. Not medical advice, a diagnosis or clearance to play. Decisions about pain, injury or participation belong to qualified people."
+ }
+}
